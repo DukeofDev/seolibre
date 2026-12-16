@@ -74,6 +74,42 @@
     }
   }
 
+  function renderSignals(doc) {
+    var container = document.getElementById("signals");
+    container.innerHTML = "";
+    if (!doc || !doc.keywords || !doc.keywords.length) {
+      container.innerHTML = '<p class="muted">No signals yet — they are collected with the daily run.</p>';
+      return;
+    }
+    doc.keywords.forEach(function (entry) {
+      var block = document.createElement("article");
+      var title = document.createElement("h3");
+      var trends = window.SEOLibreSignals.latestTrendsValue(entry);
+      title.textContent = entry.keyword + (trends !== null ? " — Trends interest: " + trends + "/100" : "");
+      block.appendChild(title);
+      function suggestionList(label, items) {
+        var p = document.createElement("p");
+        p.textContent = label + ": " + (items && items.length ? items.join(" · ") : "none this run");
+        block.appendChild(p);
+      }
+      suggestionList("Google", entry.googleSuggestions);
+      if (entry.etsyStatus === "ok") {
+        suggestionList("Etsy", entry.etsySuggestions);
+      } else {
+        var p = document.createElement("p");
+        p.textContent = "Etsy: unavailable this run (Etsy often blocks automated suggestions).";
+        block.appendChild(p);
+      }
+      container.appendChild(block);
+    });
+  }
+
+  function loadSignals() {
+    fetch(base + "signals.json").then(function (r) { return r.ok ? r.json() : null; })
+      .then(renderSignals)
+      .catch(function () { renderSignals(null); });
+  }
+
   function fail(message) {
     document.getElementById("status").textContent = message;
     document.getElementById("property-line").textContent = "No data loaded.";
@@ -109,4 +145,5 @@
   });
 
   load();
+  loadSignals();
 })();
