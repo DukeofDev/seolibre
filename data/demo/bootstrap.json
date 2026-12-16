@@ -1,0 +1,227 @@
+{
+  "generatedAt": "2026-12-16",
+  "siteUrl": "https://considertaskdone.com/",
+  "proposals": [
+    {
+      "keyword": "ai agent",
+      "score": 135,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 38
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/agent-ia/",
+      "reason": "7 suggestion source(s) returned 38 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/agent-ia/"
+    },
+    {
+      "keyword": "app my",
+      "score": 135,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 40
+      },
+      "intent": "transactional",
+      "matchingPage": "https://considertaskdone.com/blog/test-ferme/",
+      "reason": "7 suggestion source(s) returned 40 distinct suggestions; intent: transactional; already an <h1> on https://considertaskdone.com/blog/test-ferme/"
+    },
+    {
+      "keyword": "task manager",
+      "score": 133,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 36
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/",
+      "reason": "7 suggestion source(s) returned 36 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/"
+    },
+    {
+      "keyword": "mental load",
+      "score": 131,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 34
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/",
+      "reason": "7 suggestion source(s) returned 34 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/"
+    },
+    {
+      "keyword": "family task",
+      "score": 125,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 28
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/familles/",
+      "reason": "7 suggestion source(s) returned 28 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/familles/"
+    },
+    {
+      "keyword": "neurodivergent brains",
+      "score": 122,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 25
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/neurodivergent/",
+      "reason": "7 suggestion source(s) returned 25 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/neurodivergent/"
+    },
+    {
+      "keyword": "task sheet",
+      "score": 121,
+      "demandProxy": {
+        "sourcesResponding": 6,
+        "suggestionsFound": 34
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/lancement/",
+      "reason": "6 suggestion source(s) returned 34 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/lancement/"
+    },
+    {
+      "keyword": "sharing the mental load",
+      "score": 119,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 22
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/charge-mentale/",
+      "reason": "7 suggestion source(s) returned 22 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/charge-mentale/"
+    },
+    {
+      "keyword": "app for neurodivergent",
+      "score": 118,
+      "demandProxy": {
+        "sourcesResponding": 6,
+        "suggestionsFound": 18
+      },
+      "intent": "transactional",
+      "matchingPage": "https://considertaskdone.com/neurodivergent/",
+      "reason": "6 suggestion source(s) returned 18 distinct suggestions; intent: transactional; already targeted by the title of https://considertaskdone.com/neurodivergent/"
+    },
+    {
+      "keyword": "week one",
+      "score": 114,
+      "demandProxy": {
+        "sourcesResponding": 6,
+        "suggestionsFound": 27
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/test-ferme/",
+      "reason": "6 suggestion source(s) returned 27 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/test-ferme/"
+    },
+    {
+      "keyword": "sharing the mental",
+      "score": 113,
+      "demandProxy": {
+        "sourcesResponding": 7,
+        "suggestionsFound": 16
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/charge-mentale/",
+      "reason": "7 suggestion source(s) returned 16 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/charge-mentale/"
+    },
+    {
+      "keyword": "track your tasks",
+      "score": 109,
+      "demandProxy": {
+        "sourcesResponding": 6,
+        "suggestionsFound": 22
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/agent-ia/",
+      "reason": "6 suggestion source(s) returned 22 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/agent-ia/"
+    },
+    {
+      "keyword": "actually see",
+      "score": 104,
+      "demandProxy": {
+        "sourcesResponding": 6,
+        "suggestionsFound": 32
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/familles/",
+      "reason": "6 suggestion source(s) returned 32 distinct suggestions; intent: other; already an <h1> on https://considertaskdone.com/familles/"
+    },
+    {
+      "keyword": "family task manager",
+      "score": 104,
+      "demandProxy": {
+        "sourcesResponding": 6,
+        "suggestionsFound": 17
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/familles/",
+      "reason": "6 suggestion source(s) returned 17 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/familles/"
+    },
+    {
+      "keyword": "alternatives to cozi",
+      "score": 92,
+      "demandProxy": {
+        "sourcesResponding": 5,
+        "suggestionsFound": 15
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/alternatives/",
+      "reason": "5 suggestion source(s) returned 15 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/alternatives/"
+    },
+    {
+      "keyword": "ai agent can track",
+      "score": 81,
+      "demandProxy": {
+        "sourcesResponding": 4,
+        "suggestionsFound": 14
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/agent-ia/",
+      "reason": "4 suggestion source(s) returned 14 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/agent-ia/"
+    },
+    {
+      "keyword": "app for neurodivergent brains",
+      "score": 70,
+      "demandProxy": {
+        "sourcesResponding": 2,
+        "suggestionsFound": 10
+      },
+      "intent": "transactional",
+      "matchingPage": "https://considertaskdone.com/neurodivergent/",
+      "reason": "2 suggestion source(s) returned 10 distinct suggestions; intent: transactional; already targeted by the title of https://considertaskdone.com/neurodivergent/"
+    },
+    {
+      "keyword": "agent can track",
+      "score": 66,
+      "demandProxy": {
+        "sourcesResponding": 3,
+        "suggestionsFound": 9
+      },
+      "intent": "other",
+      "matchingPage": "https://considertaskdone.com/blog/agent-ia/",
+      "reason": "3 suggestion source(s) returned 9 distinct suggestions; intent: other; already targeted by the title of https://considertaskdone.com/blog/agent-ia/"
+    },
+    {
+      "keyword": "alternatives to cozi considertaskdone",
+      "score": 53,
+      "demandProxy": {
+        "sourcesResponding": 2,
+        "suggestionsFound": 2
+      },
+      "intent": "navigational",
+      "matchingPage": "https://considertaskdone.com/alternatives/",
+      "reason": "2 suggestion source(s) returned 2 distinct suggestions; intent: navigational; already targeted by the title of https://considertaskdone.com/alternatives/"
+    },
+    {
+      "keyword": "app considertaskdone",
+      "score": 31,
+      "demandProxy": {
+        "sourcesResponding": 0,
+        "suggestionsFound": 0
+      },
+      "intent": "navigational",
+      "matchingPage": "https://considertaskdone.com/blog/lancement/",
+      "reason": "0 suggestion source(s) returned 0 distinct suggestions; intent: navigational; already targeted by the title of https://considertaskdone.com/blog/lancement/"
+    }
+  ],
+  "alreadyTracked": []
+}
