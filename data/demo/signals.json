@@ -17,7 +17,280 @@
       ],
       "etsySuggestions": [],
       "etsyStatus": "unavailable",
-      "trendsInterest": null
+      "trendsInterest": null,
+      "enrichedSuggestions": [
+        {
+          "text": "task manager app actions",
+          "appearances": 6,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app free",
+          "appearances": 6,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app history",
+          "appearances": 6,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager apple",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager apple mac",
+          "appearances": 4,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app for android",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app mac",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app ui",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app ui design",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager apple shortcut",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager application",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager apps",
+          "appearances": 3,
+          "sources": [
+            "duckduckgo",
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best task manager app for iphone",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best task manager app for windows",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app apple",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app design",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app download",
+          "appearances": 2,
+          "sources": [
+            "duckduckgo",
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app for employees",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app for iphone",
+          "appearances": 2,
+          "sources": [
+            "google",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app for windows",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app github",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app history tab",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app python",
+          "appearances": 2,
+          "sources": [
+            "google",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app windows",
+          "appearances": 2,
+          "sources": [
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app windows 11",
+          "appearances": 2,
+          "sources": [
+            "duckduckgo",
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager apple macbook",
+          "appearances": 2,
+          "sources": [
+            "google",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager apps and background processes",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager close app with keyboard",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "app actions task manager virus",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        }
+      ]
     },
     {
       "keyword": "shared task list app",
@@ -35,7 +308,267 @@
       ],
       "etsySuggestions": [],
       "etsyStatus": "unavailable",
-      "trendsInterest": null
+      "trendsInterest": null,
+      "enrichedSuggestions": [
+        {
+          "text": "shared task list app",
+          "appearances": 14,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared task list app free",
+          "appearances": 14,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared task list",
+          "appearances": 8,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared task list app google",
+          "appearances": 6,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared todo list app for android and iphone",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "joint task list app",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared task list apple",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared task management app",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared todo list app",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best free shared task list app",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best shared task list app",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared job list app",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared todo list apple",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared calendar and task list app",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared task manager app free",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared to do list app for couples",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared to do list app for couples free",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared to do list app for friends",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "shared to do list app for work",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "activities common app examples",
+          "appearances": 1,
+          "sources": [
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best free team task management app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best group task management app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best group to do list app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best shared family to do list app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best shared task manager app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best shared to do list app for couples",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best shared to do list app for iphone",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best shared to.do.list app reddit",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free shared task list app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free shared task manager app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        }
+      ]
     },
     {
       "keyword": "adhd task app",
@@ -53,14 +586,279 @@
       ],
       "etsySuggestions": [],
       "etsyStatus": "unavailable",
-      "trendsInterest": null
+      "trendsInterest": null,
+      "enrichedSuggestions": [
+        {
+          "text": "adhd task list",
+          "appearances": 15,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task management apps",
+          "appearances": 15,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd routine apps",
+          "appearances": 12,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task management app free",
+          "appearances": 6,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task app",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task app free",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task app game",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task app kids",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task app reddit",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task management app",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd schedule app",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task management app free for adults",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd todo app reddit",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best adhd task management app",
+          "appearances": 4,
+          "sources": [
+            "duckduckgo",
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best adhd task management app free",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best adhd task management app reddit",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task apps for adults",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd to do app",
+          "appearances": 3,
+          "sources": [
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd to-do list app",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best adhd task app",
+          "appearances": 3,
+          "sources": [
+            "duckduckgo",
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best adhd task app free",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best app adhd task list organization",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd list app",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd starting tasks",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task app for kids",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task list app",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd task management app reddit",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd to do list app free",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "adhd to do list app reddit",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "is there an app for adhd",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        }
+      ]
     },
     {
       "keyword": "sublimation png bundle",
       "googleSuggestions": [],
       "etsySuggestions": [],
       "etsyStatus": "unavailable",
-      "trendsInterest": null
+      "trendsInterest": null,
+      "enrichedSuggestions": []
     },
     {
       "keyword": "gang sheet builder",
@@ -78,7 +876,278 @@
       ],
       "etsySuggestions": [],
       "etsyStatus": "unavailable",
-      "trendsInterest": null
+      "trendsInterest": null,
+      "enrichedSuggestions": [
+        {
+          "text": "gang sheet meaning",
+          "appearances": 8,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "what is a gang in construction",
+          "appearances": 7,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "what is a gang sheet",
+          "appearances": 7,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder free download",
+          "appearances": 6,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder app",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder app free download",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder free",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder free online",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder software",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder software free download",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best free gang sheet builder online",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder canva",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder for shopify",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how to create a gang sheet",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "ninja transfers dtf gang sheet builder in multicolor",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best free gang sheet builder",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "dtf gang sheet builder near me",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "dtf transfer online gang sheet builder pro for clothing",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder for my website",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "gang sheet builder shopify",
+          "appearances": 3,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how to add gang sheet builder to website",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how to use gang sheet builder",
+          "appearances": 3,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "bags gang sheet builder software",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best dtf gang sheet builder",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best gang sheet builder",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best gang sheet builder for shopify",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "dtf gang sheet builder for my website",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "dtf gang sheet builder software",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "dtf gang sheet builder software free download",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        }
+      ]
     }
   ]
 }
