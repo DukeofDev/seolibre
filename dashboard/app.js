@@ -7,7 +7,7 @@
   // Demo data by default; a stored "Connect your data" connection (token in
   // this browser's localStorage only) switches every fetch to the private repo.
   var source = DS.resolveSource(window.SEOLIBRE_CONFIG || {}, DS.loadConnection());
-  var state = { history: [], snapshot: null, range: 28 };
+  var state = { history: [], snapshot: null, opportunities: null, range: 28 };
 
   function fetchData(path) {
     return DS.fetchJson(source, path, function (url, options) { return window.fetch(url, options); });
@@ -110,15 +110,38 @@
       var enriched = entry.enrichedSuggestions || [];
       if (enriched.length) {
         var heading = document.createElement("p");
-        heading.textContent = "Enriched (ranked by appearances across expansions and sources — a demand proxy, not a volume):";
+        heading.textContent = "Enriched (ranked by appearances across expansions and sources — a demand proxy, not a volume), grouped by search intent (heuristic labels, see collector/intent.py):";
         block.appendChild(heading);
-        var list = document.createElement("ul");
-        enriched.slice(0, 10).forEach(function (item) {
-          var li = document.createElement("li");
-          li.textContent = item.text + " — " + item.appearances + "× (" + item.sources.join(", ") + ")" + (item.isNew ? " — NEW" : "");
-          list.appendChild(li);
+        // Grouped by intent (piece 8): heading count is the group's full
+        // size; up to 5 suggestions are listed per group.
+        window.SEOLibreSignals.groupEnrichedByIntent(enriched).forEach(function (group) {
+          var groupHeading = document.createElement("p");
+          groupHeading.className = "intent-heading";
+          groupHeading.textContent = group.label + " (" + group.items.length + "):";
+          block.appendChild(groupHeading);
+          var list = document.createElement("ul");
+          group.items.slice(0, 5).forEach(function (item) {
+            var li = document.createElement("li");
+            li.textContent = item.text + " — " + item.appearances + "× (" + item.sources.join(", ") + ")" + (item.isNew ? " — NEW" : "");
+            list.appendChild(li);
+          });
+          block.appendChild(list);
         });
-        block.appendChild(list);
+      }
+      // Trends related queries (piece 8): shown only when Trends actually
+      // answered this run — the field is absent on rate-limited runs.
+      var related = entry.trendsRelated;
+      if (related && ((related.top || []).length || (related.rising || []).length)) {
+        if ((related.top || []).length) {
+          var topLine = document.createElement("p");
+          topLine.textContent = "Trends related: " + related.top.slice(0, 5).map(function (r) { return r.query; }).join(" · ");
+          block.appendChild(topLine);
+        }
+        if ((related.rising || []).length) {
+          var risingLine = document.createElement("p");
+          risingLine.textContent = "Trends rising: " + related.rising.slice(0, 5).map(function (r) { return r.query; }).join(" · ");
+          block.appendChild(risingLine);
+        }
       }
       container.appendChild(block);
     });
@@ -192,6 +215,7 @@
           container.innerHTML = "<p class=\"muted\">No opportunities file yet — it is written by the collector on each run.</p>";
           return;
         }
+        state.opportunities = doc;
         container.innerHTML = "";
         listInto(container, "Striking distance (position 8–20)", doc.strikingDistance, function (q) {
           return q.query + " — pos " + q.position + ", " + q.impressions + " impr.";
@@ -242,7 +266,43 @@
     });
   }
 
+  // CSV export (piece 8): client-side only, built from the data already
+  // loaded in the page via the pure SEOLibreCsv builder.
+  function initCsvButtons() {
+    var C = window.SEOLibreCsv;
+    function rankedRows(rows, key) {
+      return (rows || []).map(function (r) {
+        return [r[key], r.clicks, r.impressions, r.ctr, r.position];
+      });
+    }
+    document.getElementById("csv-top-pages").addEventListener("click", function () {
+      C.downloadCsv(
+        "seolibre-top-pages.csv",
+        ["Page", "Clicks", "Impressions", "CTR", "Position"],
+        rankedRows(state.snapshot && state.snapshot.topPages, "page")
+      );
+    });
+    document.getElementById("csv-top-queries").addEventListener("click", function () {
+      C.downloadCsv(
+        "seolibre-top-queries.csv",
+        ["Query", "Clicks", "Impressions", "CTR", "Position"],
+        rankedRows(state.snapshot && state.snapshot.topQueries, "query")
+      );
+    });
+    document.getElementById("csv-scorecard").addEventListener("click", function () {
+      var rows = ((state.opportunities || {}).keywordScorecard || []).map(function (q) {
+        return [q.query, q.clicks, q.impressions, q.ctr, q.position, q.score, q.verdict, q.isOpportunity ? "yes" : "no"];
+      });
+      C.downloadCsv(
+        "seolibre-keyword-scorecard.csv",
+        ["Query", "Clicks", "Impressions", "CTR", "Position", "Score", "Verdict", "Opportunity"],
+        rows
+      );
+    });
+  }
+
   initConnectPanel();
+  initCsvButtons();
   load();
   loadSignals();
   loadOpportunities();
