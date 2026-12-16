@@ -1,0 +1,121 @@
+"""SEOLibre collector: fetch Search Console data and accumulate history.
+
+Reads configuration from environment variables (all names in English, as
+documented in the README):
+  SERVICE_ACCOUNT_JSON  full JSON key of the read-only service account
+  GSC_PROPERTY_URL      Search Console property, e.g. sc-domain:example.com
+  OUTPUT_DIR            directory of the (private) data repo checkout
+
+Writes into OUTPUT_DIR:
+  history/daily.json        accumulated daily history, merged by date
+  snapshots/YYYY-MM-DD.json one snapshot per run
+  meta.json                 coverage of the accumulated history
+
+Google libraries are imported lazily so transforms and tests run without
+them installed.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from transforms import (  # noqa: E402
+    build_meta,
+    build_snapshot,
+    daily_rows,
+    merge_history,
+    ranked_rows,
+)
+
+FETCH_WINDOW_DAYS = 35
+ROW_LIMIT = 5000
+
+
+def fetch_search_console(service, property_url, start_date, end_date):
+    """Run the three Search Analytics queries for the window."""
+
+    def query(dimensions):
+        body = {
+            "startDate": start_date.isoformat(),
+            "endDate": end_date.isoformat(),
+            "dimensions": dimensions,
+            "rowLimit": ROW_LIMIT,
+        }
+        response = (
+            service.searchanalytics()
+            .query(siteUrl=property_url, body=body)
+            .execute()
+        )
+        return response.get("rows", [])
+
+    return query(["date"]), query(["page"]), query(["query"])
+
+
+def build_service(service_account_info):
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+
+    credentials = service_account.Credentials.from_service_account_info(
+        service_account_info,
+        scopes=["https://www.googleapis.com/auth/webmasters.readonly"],
+    )
+    return build("searchconsole", "v1", credentials=credentials, cache_discovery=False)
+
+
+def read_json(path, default):
+    if Path(path).exists():
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    return default
+
+
+def write_json(path, payload):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
+def run(output_dir, property_url, service, today=None):
+    today = today or date.today()
+    end_date = today - timedelta(days=1)
+    start_date = end_date - timedelta(days=FETCH_WINDOW_DAYS - 1)
+
+    raw_daily, raw_pages, raw_queries = fetch_search_console(
+        service, property_url, start_date, end_date
+    )
+    daily = daily_rows(raw_daily)
+    pages = ranked_rows(raw_pages, "page")
+    queries = ranked_rows(raw_queries, "query")
+
+    output = Path(output_dir)
+    history_path = output / "history" / "daily.json"
+    history = merge_history(read_json(history_path, []), daily)
+    write_json(history_path, history)
+
+    run_date = today.isoformat()
+    snapshot = build_snapshot(run_date, property_url, daily, pages, queries)
+    write_json(output / "snapshots" / f"{run_date}.json", snapshot)
+    write_json(output / "meta.json", build_meta(property_url, history, run_date))
+    return snapshot
+
+
+def main():
+    service_account_info = json.loads(os.environ["SERVICE_ACCOUNT_JSON"])
+    property_url = os.environ["GSC_PROPERTY_URL"]
+    output_dir = os.environ.get("OUTPUT_DIR", "data-output")
+    service = build_service(service_account_info)
+    snapshot = run(output_dir, property_url, service)
+    print(
+        f"Collected {snapshot['overview']['days']} days for {property_url}: "
+        f"{snapshot['overview']['clicks']} clicks"
+    )
+
+
+if __name__ == "__main__":
+    main()
