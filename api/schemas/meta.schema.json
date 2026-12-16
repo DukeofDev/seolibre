@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEOLibre meta.json",
+  "type": "object",
+  "required": [
+    "property",
+    "firstDate",
+    "lastDate",
+    "lastRunDate",
+    "totalDays"
+  ],
+  "properties": {
+    "property": {
+      "type": "string"
+    },
+    "firstDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "lastDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "lastRunDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "totalDays": {
+      "type": "integer"
+    }
+  }
+}
