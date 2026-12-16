@@ -25,7 +25,13 @@ import urllib.request
 GOOGLE_SUGGEST_URL = "https://suggestqueries.google.com/complete/search"
 DUCKDUCKGO_URL = "https://duckduckgo.com/ac/"
 AMAZON_URL = "https://completion.amazon.com/api/2017/suggestions"
+ECOSIA_URL = "https://ac.ecosia.org/autocomplete"
+BING_URL = "https://www.bing.com/AS/Suggestions"
 USER_AGENT = "Mozilla/5.0 (compatible; SEOLibre/1.0)"
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+)
 INTENT_PREFIXES = ["how to", "best", "free"]
 MAX_ENRICHED = 30
 
@@ -48,6 +54,28 @@ def parse_list_payload(payload):
     if isinstance(payload, list) and len(payload) >= 2 and isinstance(payload[1], list):
         return [str(item) for item in payload[1]]
     return []
+
+
+def parse_ecosia_payload(payload):
+    if isinstance(payload, str):
+        try:
+            payload = json.loads(payload)
+        except ValueError:
+            return []
+    if isinstance(payload, dict):
+        return [str(item) for item in payload.get("suggestions", [])]
+    return []
+
+
+def parse_bing_html(html_text):
+    """Bing returns an HTML snippet; suggestions live in query="..." attributes."""
+    import html as html_module
+    import re
+
+    return [
+        html_module.unescape(match)
+        for match in re.findall(r'query="([^"]+)"', html_text or "")
+    ]
 
 
 def parse_amazon_payload(payload):
@@ -98,11 +126,28 @@ def mark_new(enriched, previous_texts):
     return enriched
 
 
-def _fetch_text(url, params):
+def _fetch_text(url, params, user_agent=USER_AGENT):
     full_url = url + "?" + urllib.parse.urlencode(params)
-    request = urllib.request.Request(full_url, headers={"User-Agent": USER_AGENT})
+    request = urllib.request.Request(full_url, headers={"User-Agent": user_agent})
     with urllib.request.urlopen(request, timeout=15) as response:
         return response.read().decode("utf-8", errors="replace")
+
+
+def fetch_bing(keyword):
+    import secrets
+
+    raw = _fetch_text(
+        BING_URL,
+        {
+            "pt": "page.home",
+            "mkt": "en-us",
+            "qry": keyword,
+            "cp": len(keyword),
+            "cvid": secrets.token_hex(16).upper(),
+        },
+        user_agent=BROWSER_USER_AGENT,
+    )
+    return parse_bing_html(raw)
 
 
 def fetch_google_family(keyword, extra_params, source_name, queries, observations):
@@ -133,6 +178,15 @@ def enrich_keyword(keyword, previous_texts=None):
             {"mid": "ATVPDKIKX0DER", "alias": "aps", "prefix": keyword},
         )
         observations.append(("amazon", parse_amazon_payload(raw)))
+    except Exception:
+        pass
+    try:
+        raw = _fetch_text(ECOSIA_URL, {"q": keyword})
+        observations.append(("ecosia", parse_ecosia_payload(raw)))
+    except Exception:
+        pass
+    try:
+        observations.append(("bing", fetch_bing(keyword)))
     except Exception:
         pass
     enriched = aggregate_suggestions(observations)
