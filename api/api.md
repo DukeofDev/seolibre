@@ -9,7 +9,7 @@ SEOLibre has no server and no API keys of its own. **The data files are the API*
 | `meta.json` | Property, coverage dates (first/last), last run date, total days stored. The latest snapshot is `snapshots/<lastRunDate>.json` | [meta.schema.json](schemas/meta.schema.json) |
 | `history/daily.json` | A JSON array with one row per day, accumulated indefinitely — the long-term history | [history.schema.json](schemas/history.schema.json) |
 | `snapshots/YYYY-MM-DD.json` | Full detail of one collection run: overview, daily rows, top pages, top queries | [snapshot.schema.json](schemas/snapshot.schema.json) |
-| `signals.json` | Latest keyword signals: raw suggestions, enriched suggestions, Trends interest | [signals.schema.json](schemas/signals.schema.json) |
+| `signals.json` | Latest keyword signals: raw suggestions, enriched suggestions (each with a heuristic `intent` label), Trends interest, Trends related queries (`trendsRelated`, often absent — see limits) | [signals.schema.json](schemas/signals.schema.json) |
 | `signals/YYYY-MM-DD.json` | The signals document of one run (time series) | [signals.schema.json](schemas/signals.schema.json) |
 | `opportunities.json` | Opportunities and best-keywords analysis from the latest data: striking distance, CTR opportunities, cannibalization, keyword scorecard, suggested keywords | [opportunities.schema.json](schemas/opportunities.schema.json) |
 | `opportunities.json` | Opportunities and best-keywords analysis from the latest snapshot: striking distance, CTR opportunities, cannibalization, keyword scorecard, suggested keywords | [opportunities.schema.json](schemas/opportunities.schema.json) |
@@ -24,6 +24,8 @@ SEOLibre has no server and no API keys of its own. **The data files are the API*
 - Clicks, impressions, CTR and position come from **your own Google Search Console** — real, but always **2–3 days late** (that is Google's delay, not a bug).
 - Position in `history/daily.json` rows is the day's average; totals computed over a period should weight position by impressions.
 - Enriched suggestions are ranked by **appearance frequency** across autocomplete expansions and sources. That is a **demand proxy, not a search volume**. Say so whenever you report it.
+- Each enriched suggestion carries an `intent` label (`informational`, `transactional`, `navigational` or `other`) from a transparent word-marker heuristic documented in `collector/intent.py`. It is a labelling aid, not a measurement; borderline suggestions land in `other` on purpose. Signals written before piece 8 have no `intent` field — consumers must tolerate its absence.
+- `trendsRelated` (Trends related queries, `top` and `rising`) is best-effort: the unofficial Trends client is rate-limited, so the field is `null` or absent on many runs. Absence means "Trends did not answer", never "no related queries exist".
 - A source that fails is reported as `unavailable` or `null` — SEOLibre never fabricates a signal.
 
 ## For AI agents
