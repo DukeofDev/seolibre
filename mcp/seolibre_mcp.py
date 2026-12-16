@@ -178,6 +178,28 @@ def tool_get_enriched_suggestions(arguments):
     return {"keywords": result}
 
 
+def tool_get_opportunities(arguments):
+    doc = read_data("opportunities.json")
+    return {
+        "generatedDate": doc.get("generatedDate"),
+        "strikingDistance": doc.get("strikingDistance", []),
+        "ctrOpportunities": doc.get("ctrOpportunities", {}),
+        "cannibalization": doc.get("cannibalization", []),
+        "suggestedKeywords": doc.get("suggestedKeywords", []),
+        "notes": doc.get("notes", {}),
+    }
+
+
+def tool_get_keyword_analysis(arguments):
+    doc = read_data("opportunities.json")
+    limit = int(arguments.get("limit", 10))
+    return {
+        "generatedDate": doc.get("generatedDate"),
+        "scorecard": doc.get("keywordScorecard", [])[:limit],
+        "notes": doc.get("notes", {}),
+    }
+
+
 TOOLS = {
     "get_overview": {
         "description": "Totals and daily rows for the last N days of Search Console history.",
@@ -215,6 +237,19 @@ TOOLS = {
         "description": "Tracked keywords with their raw autocomplete suggestions and Trends interest.",
         "schema": {"type": "object", "properties": {}},
         "handler": tool_get_signals,
+    },
+    "get_opportunities": {
+        "description": "SEO opportunities from the site's own data: striking-distance queries, CTR opportunities, cannibalization, suggested keywords.",
+        "schema": {"type": "object", "properties": {}},
+        "handler": tool_get_opportunities,
+    },
+    "get_keyword_analysis": {
+        "description": "Best-keywords scorecard (transparent 0-100 score: 50% demand, 30% position, 20% CTR) from the site's own queries.",
+        "schema": {
+            "type": "object",
+            "properties": {"limit": {"type": "integer", "default": 10}},
+        },
+        "handler": tool_get_keyword_analysis,
     },
     "get_enriched_suggestions": {
         "description": "Enriched suggestions ranked by appearance frequency (demand proxy). Optionally filter to one keyword.",
