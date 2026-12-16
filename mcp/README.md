@@ -12,6 +12,10 @@ Connect any MCP-compatible AI agent (Claude, and other MCP clients) to your SEOL
 | `compare_periods` | Last N days vs the previous N days, with change % |
 | `get_signals` | Tracked keywords, raw suggestions, Trends interest |
 | `get_enriched_suggestions` | Suggestions ranked by appearance frequency (a demand proxy, never a volume), optionally for one keyword |
+| `get_opportunities` | Striking distance, CTR opportunities, cannibalization, suggested keywords |
+| `get_keyword_analysis` | Best-keywords scorecard (transparent 0-100 score) |
+| `get_audit` | Site audit from the public crawl: issues with suggested fixes (piece 9) |
+| `get_keyword_bootstrap` | Proposed starter keywords to track, ranked with reasons — proposal only (piece 9) |
 
 ## Setup
 
