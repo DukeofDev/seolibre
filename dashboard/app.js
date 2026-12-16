@@ -241,6 +241,83 @@
       });
   }
 
+  // Site audit + keyword bootstrap (piece 9). Both files are optional:
+  // when audit.json is missing the whole section hides, like the other
+  // optional sections degrade. The audit is a REAL public crawl even in
+  // the demo data (unlike the fictional demo metrics) — say so in demo
+  // mode so nobody mistakes it for invented numbers.
+  function loadAudit() {
+    var section = document.getElementById("audit-section");
+    var auditContainer = document.getElementById("audit");
+    var bootstrapContainer = document.getElementById("bootstrap");
+    var A = window.SEOLibreAudit;
+    fetchData("audit.json")
+      .then(function (doc) { return A.summarizeAudit(doc); }, function () { return null; })
+      .then(function (audit) {
+        if (!audit) { section.style.display = "none"; return; }
+        auditContainer.innerHTML = "";
+        var summary = document.createElement("p");
+        summary.textContent =
+          audit.siteUrl + " — " + audit.pagesAudited + " pages audited on " + audit.auditedAt +
+          ": " + audit.warnings + " warning(s), " + audit.infos + " info(s).";
+        auditContainer.appendChild(summary);
+        if (source.mode === "demo") {
+          var note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = "Demo note: unlike the fictional demo metrics above, this audit is a real crawl of considertaskdone.com made on the date shown.";
+          auditContainer.appendChild(note);
+        }
+        if (!audit.issues.length) {
+          var clean = document.createElement("p");
+          clean.textContent = "No issues found — every check passed.";
+          auditContainer.appendChild(clean);
+        }
+        var list = document.createElement("ul");
+        A.sortIssues(audit.issues).forEach(function (issue) {
+          var li = document.createElement("li");
+          li.className = "audit-issue severity-" + issue.severity;
+          var head = document.createElement("strong");
+          head.textContent = (issue.severity === "warning" ? "Warning" : "Info") + " — " + issue.page;
+          li.appendChild(head);
+          li.appendChild(document.createElement("br"));
+          li.appendChild(document.createTextNode(issue.message + " "));
+          var fix = document.createElement("em");
+          fix.textContent = issue.suggestion;
+          li.appendChild(fix);
+          list.appendChild(li);
+        });
+        auditContainer.appendChild(list);
+        return fetchData("bootstrap.json")
+          .then(function (doc) { return A.summarizeBootstrap(doc); }, function () { return null; })
+          .then(function (bootstrap) {
+            if (!bootstrap || !bootstrap.proposals.length) return;
+            var heading = document.createElement("h3");
+            heading.textContent = "Proposed keywords to track";
+            bootstrapContainer.appendChild(heading);
+            var note = document.createElement("p");
+            note.className = "muted";
+            note.textContent = "Proposal only — nothing was changed. Adopt a keyword by adding it to collector/tracked_keywords.json. Scores are transparent: suggestion-source demand proxy + intent bonus + page-fit bonus (see collector/bootstrap.py).";
+            bootstrapContainer.appendChild(note);
+            var ol = document.createElement("ol");
+            bootstrap.proposals.forEach(function (proposal) {
+              var li = document.createElement("li");
+              li.textContent =
+                proposal.keyword + " — score " + proposal.score +
+                " (" + proposal.reason + ")";
+              ol.appendChild(li);
+            });
+            bootstrapContainer.appendChild(ol);
+            if (bootstrap.alreadyTracked.length) {
+              var tracked = document.createElement("p");
+              tracked.className = "muted";
+              tracked.textContent = "Already tracked, so not proposed: " + bootstrap.alreadyTracked.join(", ") + ".";
+              bootstrapContainer.appendChild(tracked);
+            }
+          });
+      })
+      .catch(function () { section.style.display = "none"; });
+  }
+
   // "Connect your data" panel: save/clear the private-repo connection.
   // The token input is never pre-filled with the stored value.
   function initConnectPanel() {
@@ -306,4 +383,5 @@
   load();
   loadSignals();
   loadOpportunities();
+  loadAudit();
 })();
