@@ -1,0 +1,112 @@
+// SEOLibre dashboard: loads history + latest snapshot JSON and renders them.
+// English first (Eric's rule). No trackers, no framework.
+(function () {
+  "use strict";
+  var M = window.SEOLibreMetrics;
+  var base = (window.SEOLIBRE_CONFIG || {}).dataSourceBaseUrl || "../data/demo/";
+  var state = { history: [], snapshot: null, range: 28 };
+
+  function fmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function fmtCtr(v) { return (v * 100).toFixed(1) + "%"; }
+  function fmtPos(v) { return v.toFixed(1); }
+
+  function setDelta(id, current, previous, invert) {
+    var el = document.getElementById(id);
+    var change = M.percentChange(current, previous);
+    if (change === null) { el.textContent = ""; return; }
+    var good = invert ? change < 0 : change > 0;
+    el.textContent = (change >= 0 ? "▲ " : "▼ ") + Math.abs(change * 100).toFixed(1) + "% vs previous period";
+    el.className = "delta " + (change === 0 ? "" : good ? "up" : "down");
+  }
+
+  function drawChart(rows) {
+    var canvas = document.getElementById("trend");
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!rows.length) return;
+    var max = Math.max.apply(null, rows.map(function (r) { return r.clicks; }).concat([1]));
+    var pad = 6, w = canvas.width - pad * 2, h = canvas.height - pad * 2;
+    ctx.beginPath();
+    rows.forEach(function (r, i) {
+      var x = pad + (rows.length === 1 ? w / 2 : (i / (rows.length - 1)) * w);
+      var y = pad + h - (r.clicks / max) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  function fillTable(id, rows, key) {
+    var tbody = document.querySelector("#" + id + " tbody");
+    tbody.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      [r[key], fmtInt(r.clicks), fmtInt(r.impressions), fmtCtr(r.ctr), fmtPos(r.position)].forEach(function (v) {
+        var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    if (!rows.length) {
+      var tr = document.createElement("tr");
+      var td = document.createElement("td"); td.colSpan = 5; td.textContent = "No data yet.";
+      tr.appendChild(td); tbody.appendChild(tr);
+    }
+  }
+
+  function render() {
+    var result = M.periodComparison(state.history, state.range);
+    var c = result.current, p = result.previous;
+    document.getElementById("m-clicks").textContent = fmtInt(c.clicks);
+    document.getElementById("m-impressions").textContent = fmtInt(c.impressions);
+    document.getElementById("m-ctr").textContent = fmtCtr(c.ctr);
+    document.getElementById("m-position").textContent = fmtPos(c.position);
+    if (p) {
+      setDelta("d-clicks", c.clicks, p.clicks, false);
+      setDelta("d-impressions", c.impressions, p.impressions, false);
+      setDelta("d-ctr", c.ctr, p.ctr, false);
+      setDelta("d-position", c.position, p.position, true); // lower position is better
+    } else {
+      ["d-clicks", "d-impressions", "d-ctr", "d-position"].forEach(function (id) { document.getElementById(id).textContent = ""; });
+    }
+    drawChart(result.rows);
+    if (state.snapshot) {
+      fillTable("top-pages", state.snapshot.topPages || [], "page");
+      fillTable("top-queries", state.snapshot.topQueries || [], "query");
+    }
+  }
+
+  function fail(message) {
+    document.getElementById("status").textContent = message;
+    document.getElementById("property-line").textContent = "No data loaded.";
+  }
+
+  function load() {
+    Promise.all([
+      fetch(base + "history/daily.json").then(function (r) { if (!r.ok) throw new Error("history"); return r.json(); }),
+      fetch(base + "meta.json").then(function (r) { if (!r.ok) throw new Error("meta"); return r.json(); })
+    ]).then(function (results) {
+      state.history = results[0] || [];
+      var meta = results[1] || {};
+      document.getElementById("property-line").textContent =
+        (meta.property || "Unknown property") + " — " + (meta.totalDays || state.history.length) + " days of history" +
+        (meta.lastRunDate ? ", last updated " + meta.lastRunDate : "") + (base.indexOf("demo") !== -1 ? " (demo data)" : "");
+      var snapshotFile = M.latestSnapshotFile(meta);
+      if (!snapshotFile) { render(); return; }
+      return fetch(base + snapshotFile).then(function (r) { return r.ok ? r.json() : null; }).then(function (snap) {
+        state.snapshot = snap; render();
+      });
+    }).catch(function () {
+      fail("Could not load data from " + base + " — check dataSourceBaseUrl in config.js.");
+    });
+  }
+
+  document.querySelectorAll(".range-picker button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".range-picker button").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      state.range = btn.dataset.range === "all" ? "all" : parseInt(btn.dataset.range, 10);
+      render();
+    });
+  });
+
+  load();
+})();
