@@ -22,6 +22,8 @@ import string
 import urllib.parse
 import urllib.request
 
+from intent import add_intents
+
 GOOGLE_SUGGEST_URL = "https://suggestqueries.google.com/complete/search"
 DUCKDUCKGO_URL = "https://duckduckgo.com/ac/"
 AMAZON_URL = "https://completion.amazon.com/api/2017/suggestions"
@@ -190,4 +192,8 @@ def enrich_keyword(keyword, previous_texts=None):
     except Exception:
         pass
     enriched = aggregate_suggestions(observations)
-    return mark_new(enriched, previous_texts or set())
+    enriched = mark_new(enriched, previous_texts or set())
+    # Piece 8: transparent intent label per suggestion (see intent.py).
+    # The field is additive — consumers must tolerate its absence in
+    # signals written before piece 8.
+    return add_intents(enriched)
