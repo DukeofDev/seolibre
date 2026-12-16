@@ -7,6 +7,11 @@ Free sources only:
   and everything else still works)
 - Google Trends relative interest, via the optional pytrends package.
   Trends is ALWAYS relative interest (0-100), never a search volume.
+- Google Trends related queries (piece 8), via the same optional
+  pytrends package: what people search alongside a tracked keyword.
+  pytrends is unofficial and Trends is aggressively rate-limited, so
+  this field is absent on many runs — that is reported honestly by
+  simply not being there, never by inventing queries.
 
 Every fetch is best-effort: a failing source degrades to an empty entry,
 never an exception that could break the Search Console collection.
@@ -59,7 +64,8 @@ def parse_etsy_suggestions(payload):
 def build_signals(run_date, entries):
     """Assemble signals.json. Each entry: keyword, googleSuggestions,
     etsySuggestions, etsyStatus ("ok" | "unavailable"), trendsInterest
-    (list of {date, value} or None)."""
+    (list of {date, value} or None), trendsRelated ({top, rising} lists
+    of {query, value}, or None when Trends did not answer this run)."""
     return {"generatedDate": run_date, "keywords": entries}
 
 
@@ -112,10 +118,80 @@ def fetch_trends_interest(keyword):
         return None
 
 
-def collect_signals(keywords, run_date, google_fetcher=None, etsy_fetcher=None, trends_fetcher=None):
+MAX_RELATED_QUERIES = 10
+
+
+def _related_rows(frame):
+    """Normalize one pytrends related-queries frame to [{query, value}].
+
+    Accepts a pandas DataFrame (what pytrends really returns) or a plain
+    list of dicts (what tests inject). Capped at MAX_RELATED_QUERIES.
+    """
+    if frame is None:
+        return []
+    if hasattr(frame, "to_dict"):
+        try:
+            records = frame.to_dict("records")
+        except Exception:
+            return []
+    elif isinstance(frame, list):
+        records = frame
+    else:
+        return []
+    rows = []
+    for record in records:
+        if not isinstance(record, dict) or not record.get("query"):
+            continue
+        value = record.get("value", 0)
+        try:
+            value = int(value)
+        except (TypeError, ValueError):
+            value = str(value)  # e.g. pytrends' "Breakout" for rising queries
+        rows.append({"query": str(record["query"]), "value": value})
+    return rows[:MAX_RELATED_QUERIES]
+
+
+def parse_related_queries(related, keyword):
+    """Shape pytrends.related_queries() output for one keyword.
+
+    Returns {"top": [...], "rising": [...]} or None when there is
+    nothing usable — Trends rate-limits often, and None ('not available
+    this run') is the honest answer, same as fetch_trends_interest.
+    """
+    if not isinstance(related, dict):
+        return None
+    entry = related.get(keyword)
+    if not isinstance(entry, dict):
+        return None
+    top = _related_rows(entry.get("top"))
+    rising = _related_rows(entry.get("rising"))
+    if not top and not rising:
+        return None
+    return {"top": top, "rising": rising}
+
+
+def fetch_trends_related(keyword):
+    """Related Trends queries for a keyword via pytrends, or None.
+
+    Fully best-effort: pytrends is unofficial and frequently
+    rate-limited (HTTP 429), so any failure returns None and the
+    keyword's signals entry simply has no trendsRelated data.
+    """
+    try:
+        from pytrends.request import TrendReq
+
+        pytrends = TrendReq(hl="en-US", tz=300)
+        pytrends.build_payload([keyword], timeframe="today 3-m")
+        return parse_related_queries(pytrends.related_queries(), keyword)
+    except Exception:
+        return None
+
+
+def collect_signals(keywords, run_date, google_fetcher=None, etsy_fetcher=None, trends_fetcher=None, related_fetcher=None):
     google_fetcher = google_fetcher or fetch_google_suggestions
     etsy_fetcher = etsy_fetcher or fetch_etsy_suggestions
     trends_fetcher = trends_fetcher or fetch_trends_interest
+    related_fetcher = related_fetcher or fetch_trends_related
     entries = []
     for keyword in keywords:
         etsy_suggestions, etsy_status = etsy_fetcher(keyword)
@@ -126,6 +202,7 @@ def collect_signals(keywords, run_date, google_fetcher=None, etsy_fetcher=None, 
                 "etsySuggestions": etsy_suggestions,
                 "etsyStatus": etsy_status,
                 "trendsInterest": trends_fetcher(keyword),
+                "trendsRelated": related_fetcher(keyword),
             }
         )
     return build_signals(run_date, entries)
