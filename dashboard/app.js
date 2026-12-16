@@ -157,6 +157,55 @@
     });
   });
 
+  function listInto(container, title, items, format) {
+    if (!items || !items.length) return;
+    var h = document.createElement("h3");
+    h.textContent = title;
+    container.appendChild(h);
+    var ul = document.createElement("ul");
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = format(item);
+      ul.appendChild(li);
+    });
+    container.appendChild(ul);
+  }
+
+  function loadOpportunities() {
+    var container = document.getElementById("opportunities");
+    fetch(SEOLibreConfig.dataSourceBaseUrl + "opportunities.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (doc) {
+        if (!doc) {
+          container.innerHTML = "<p class=\"muted\">No opportunities file yet — it is written by the collector on each run.</p>";
+          return;
+        }
+        container.innerHTML = "";
+        listInto(container, "Striking distance (position 8–20)", doc.strikingDistance, function (q) {
+          return q.query + " — pos " + q.position + ", " + q.impressions + " impr.";
+        });
+        listInto(container, "CTR opportunities (queries)", (doc.ctrOpportunities || {}).queries, function (q) {
+          return q.query + " — CTR " + (q.ctr * 100).toFixed(1) + "% vs ~" + (q.expectedCtr * 100).toFixed(0) + "% expected, ≈" + q.potentialClicks + " clicks to gain";
+        });
+        listInto(container, "Cannibalization", doc.cannibalization, function (c) {
+          return c.query + " — " + c.pages.length + " pages split " + c.totalImpressions + " impr.";
+        });
+        listInto(container, "Best keywords (scorecard)", (doc.keywordScorecard || []).slice(0, 10), function (q) {
+          return q.query + " — score " + q.score + " (" + q.verdict + ")" + (q.isOpportunity ? " — opportunity" : "");
+        });
+        listInto(container, "Suggested keywords to track", doc.suggestedKeywords, function (c) {
+          return c.keyword + " — via " + c.source;
+        });
+        if (!container.children.length) {
+          container.innerHTML = "<p class=\"muted\">Nothing flagged this run.</p>";
+        }
+      })
+      .catch(function () {
+        container.innerHTML = "<p class=\"muted\">Opportunities unavailable.</p>";
+      });
+  }
+
   load();
   loadSignals();
+  loadOpportunities();
 })();
