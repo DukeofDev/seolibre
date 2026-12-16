@@ -1,0 +1,238 @@
+{
+  "siteUrl": "https://considertaskdone.com/",
+  "auditedAt": "2026-12-16",
+  "pagesAudited": 17,
+  "summary": {
+    "warnings": 3,
+    "infos": 0
+  },
+  "issues": [
+    {
+      "rule": "thin-content",
+      "severity": "warning",
+      "page": "https://considertaskdone.com/faq/",
+      "message": "The page has roughly 240 words of visible text (under 300).",
+      "suggestion": "Expand the page with genuinely useful content, or merge it into a stronger page."
+    },
+    {
+      "rule": "thin-content",
+      "severity": "warning",
+      "page": "https://considertaskdone.com/fr/faq/",
+      "message": "The page has roughly 263 words of visible text (under 300).",
+      "suggestion": "Expand the page with genuinely useful content, or merge it into a stronger page."
+    },
+    {
+      "rule": "thin-content",
+      "severity": "warning",
+      "page": "https://considertaskdone.com/fr/about/",
+      "message": "The page has roughly 159 words of visible text (under 300).",
+      "suggestion": "Expand the page with genuinely useful content, or merge it into a stronger page."
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://considertaskdone.com/",
+      "title": "ConsiderTaskDone — Free Shared Task Manager for Families",
+      "metaDescription": "Free shared task manager for couples and families: voice dictation, offline mode, reminders. Tasks stay in your own Google Sheets. No subscription, no ads.",
+      "h1": [
+        "ConsiderTaskDone"
+      ],
+      "wordCount": 1092,
+      "canonical": "https://considertaskdone.com/",
+      "hasStructuredData": true,
+      "internalLinks": 9
+    },
+    {
+      "url": "https://considertaskdone.com/fr/",
+      "title": "ConsiderTaskDone — Liste de tâches partagée sans abonnement",
+      "metaDescription": "Liste de tâches partagée pour couples et familles : dictée vocale, hors ligne, rappels. Vos tâches restent dans vos Google Sheets. Sans abonnement ni pub.",
+      "h1": [
+        "ConsiderTaskDone"
+      ],
+      "wordCount": 1092,
+      "canonical": "https://considertaskdone.com/fr/",
+      "hasStructuredData": true,
+      "internalLinks": 9
+    },
+    {
+      "url": "https://considertaskdone.com/ClosedTest/",
+      "title": "Become a tester — ConsiderTaskDone",
+      "metaDescription": "Help launch ConsiderTaskDone: join the closed test, install the app, keep it 14 days. Aidez au lancement de ConsiderTaskDone : devenez testeur.",
+      "h1": [
+        "Help launch ConsiderTaskDone 🚀"
+      ],
+      "wordCount": 1258,
+      "canonical": null,
+      "hasStructuredData": false,
+      "internalLinks": 4
+    },
+    {
+      "url": "https://considertaskdone.com/neurodivergent/",
+      "title": "To-Do App for Neurodivergent Brains — ConsiderTaskDone",
+      "metaDescription": "A to-do app for neurodivergent brains (ADHD, autism): voice capture in one breath, a visible widget, reminders outside your head. No streaks, no guilt.",
+      "h1": [
+        "A to-do app for neurodivergent brains: say it before it evaporates"
+      ],
+      "wordCount": 1109,
+      "canonical": "https://considertaskdone.com/neurodivergent/",
+      "hasStructuredData": true,
+      "internalLinks": 9
+    },
+    {
+      "url": "https://considertaskdone.com/familles/",
+      "title": "Family Task Manager Everyone Can See — ConsiderTaskDone",
+      "metaDescription": "Shared family task manager: chores, errands and appointments on boards everyone can see, stored in your own Google Sheets. Free on the web, no subscription.",
+      "h1": [
+        "A family task manager the whole household can actually see"
+      ],
+      "wordCount": 753,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 11
+    },
+    {
+      "url": "https://considertaskdone.com/colocataires/",
+      "title": "Roommate Chore App Without the Chaos — ConsiderTaskDone",
+      "metaDescription": "A shared chore board for roommates: rotating chores that rebuild themselves, visible fairness and system reminders. Free on the web, no subscription.",
+      "h1": [
+        "Roommate chores, settled by a board — not by the group chat"
+      ],
+      "wordCount": 702,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 9
+    },
+    {
+      "url": "https://considertaskdone.com/alternatives/",
+      "title": "No-subscription alternatives to Cozi — ConsiderTaskDone",
+      "metaDescription": "No-subscription alternatives to Cozi, Google Tasks, FamilyWall, Sweepy and OurHome — and a free option that stores tasks in your own Google Sheets.",
+      "h1": [
+        "Family organizers and chore apps, without the subscription"
+      ],
+      "wordCount": 1018,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 11
+    },
+    {
+      "url": "https://considertaskdone.com/blog/",
+      "title": "Blog — ConsiderTaskDone | Mental Load & Family Tasks",
+      "metaDescription": "Ideas and guides on sharing household tasks, the mental load and Google tools for families. Blogue : charge mentale, tâches familiales, outils Google.",
+      "h1": [
+        "The ConsiderTaskDone blogLe blogue ConsiderTaskDone"
+      ],
+      "wordCount": 578,
+      "canonical": null,
+      "hasStructuredData": false,
+      "internalLinks": 9
+    },
+    {
+      "url": "https://considertaskdone.com/blog/agent-ia/",
+      "title": "Your AI Agent Can Track Your Tasks — ConsiderTaskDone",
+      "metaDescription": "AI agents can't see inside your apps. Keep your tasks in your own Google Sheet and your agent can follow them — setup in 10 minutes, prompts included.",
+      "h1": [
+        "Your AI agent can track your tasks and appointments — if it can see them"
+      ],
+      "wordCount": 2039,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 5
+    },
+    {
+      "url": "https://considertaskdone.com/blog/lancement/",
+      "title": "Our Family's Task Sheet Is Now an App — ConsiderTaskDone",
+      "metaDescription": "ConsiderTaskDone launches on Product Hunt: a shared task app born from one family's Google Sheet, now in closed testing on Android.",
+      "h1": [
+        "Launch day: our family's task sheet is now an app"
+      ],
+      "wordCount": 770,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 7
+    },
+    {
+      "url": "https://considertaskdone.com/blog/charge-mentale/",
+      "title": "Sharing the Mental Load: End the Nagging — ConsiderTaskDone",
+      "metaDescription": "How to split household chores and the mental load fairly: one shared board, voice capture and system reminders — so no partner is the family's memory.",
+      "h1": [
+        "Sharing the mental load: a chore system that ends the nagging"
+      ],
+      "wordCount": 915,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 7
+    },
+    {
+      "url": "https://considertaskdone.com/blog/outils-google/",
+      "title": "You Already Have a Task Manager: Google — ConsiderTaskDone",
+      "metaDescription": "Google Sheets, Drive and Calendar are good task tools used the hard way. What a thin layer on top changes for shared family tasks.",
+      "h1": [
+        "You already have a task manager — it's called Google. You're just using it the hard way."
+      ],
+      "wordCount": 955,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 7
+    },
+    {
+      "url": "https://considertaskdone.com/faq/",
+      "title": "Frequently asked questions — ConsiderTaskDone",
+      "metaDescription": "Answers about ConsiderTaskDone: where tasks are stored, pricing, languages, offline mode and iPhone. Free shared tasks in your own Google Sheets.",
+      "h1": [
+        "Frequently asked questions"
+      ],
+      "wordCount": 240,
+      "canonical": "https://considertaskdone.com/faq/",
+      "hasStructuredData": true,
+      "internalLinks": 6
+    },
+    {
+      "url": "https://considertaskdone.com/fr/faq/",
+      "title": "Questions fréquentes — ConsiderTaskDone",
+      "metaDescription": "Les réponses sur ConsiderTaskDone : où sont rangées vos tâches, prix, langues, mode hors ligne et iPhone. Tâches partagées gratuites dans vos Google Sheets.",
+      "h1": [
+        "Questions fréquentes"
+      ],
+      "wordCount": 263,
+      "canonical": "https://considertaskdone.com/fr/faq/",
+      "hasStructuredData": true,
+      "internalLinks": 6
+    },
+    {
+      "url": "https://considertaskdone.com/about/",
+      "title": "About ConsiderTaskDone",
+      "metaDescription": "ConsiderTaskDone was created by Eric and Marie-Ève, a couple in Québec, Canada. It began as a family Google Sheet — your tasks stay in your own Google Drive.",
+      "h1": [
+        "About ConsiderTaskDone"
+      ],
+      "wordCount": 333,
+      "canonical": "https://considertaskdone.com/about/",
+      "hasStructuredData": false,
+      "internalLinks": 6
+    },
+    {
+      "url": "https://considertaskdone.com/fr/about/",
+      "title": "À propos de ConsiderTaskDone",
+      "metaDescription": "Créé par Eric et Marie-Ève, un couple du Québec, Canada. ConsiderTaskDone est né d'une feuille Google Sheets familiale — vos tâches restent dans votre Drive.",
+      "h1": [
+        "À propos de ConsiderTaskDone"
+      ],
+      "wordCount": 159,
+      "canonical": "https://considertaskdone.com/fr/about/",
+      "hasStructuredData": false,
+      "internalLinks": 6
+    },
+    {
+      "url": "https://considertaskdone.com/blog/test-ferme/",
+      "title": "Closed Test Week One: Feedback From Home — ConsiderTaskDone",
+      "metaDescription": "Closed test, week one: 12 testers, 14 days. The toughest feedback came from home — five changes my wife and son asked for, and why each made the app better.",
+      "h1": [
+        "Closed testing, week one: the app my wife and son keep correcting"
+      ],
+      "wordCount": 957,
+      "canonical": null,
+      "hasStructuredData": true,
+      "internalLinks": 5
+    }
+  ]
+}
