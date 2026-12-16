@@ -95,6 +95,12 @@ Security checklist, worth re-reading once a year: the JSON key and the token liv
 
 Open `dashboard/config.js` in your fork and set `dataSourceBaseUrl` to the raw-content base URL of your private data repository (or serve the dashboard from wherever you host the JSON). Open the dashboard — it reads only your stored JSON and renders your overview, top pages, top queries and trends. No server, no database, no subscription.
 
+## API & AI agents
+
+SEOLibre is built to be read by machines as well as people — the data files **are** the API, with a published contract and JSON Schemas: see **[api/api.md](api/api.md)** for the file layout, the guarantees, and the limits of each number.
+
+To plug an AI agent in directly, use the **MCP server** in [`mcp/`](mcp/README.md): one zero-dependency Python file exposing `get_overview`, `get_top_pages`, `get_top_queries`, `compare_periods`, `get_signals` and `get_enriched_suggestions` to any MCP-compatible agent. It runs on your machine against your data repository — for private data, your GitHub token stays in your local config and is only ever sent to GitHub.
+
 ## Demo
 
 This repository ships with **fictional demo data** so you can see the dashboard immediately, before connecting anything. Demo numbers are invented and belong to no one.
@@ -124,5 +130,7 @@ Mise en route (détails complets en anglais ci-dessus) :
 5. Lancez le workflow **Collect Search Console data** une première fois ; il roulera ensuite chaque jour.
 6. **Vérifiez** : le run est vert dans Actions, et votre dépôt privé contient `history/daily.json`, un snapshot daté, `meta.json` et `signals.json` (données Search Console toujours en retard de 2-3 jours, c'est normal).
 7. Pointez le tableau de bord vers votre dépôt de données dans `dashboard/config.js`.
+
+**API et agents IA** : les fichiers de données sont l'API (contrat et schémas JSON dans `api/api.md`), et un **serveur MCP** sans dépendances (`mcp/`) permet de brancher un agent IA directement sur vos données — il roule chez vous, votre jeton ne sort pas de votre machine.
 
 Coût total : 0 $. Licence : MIT.
