@@ -10,6 +10,8 @@ Writes into OUTPUT_DIR:
   history/daily.json        accumulated daily history, merged by date
   snapshots/YYYY-MM-DD.json one snapshot per run
   meta.json                 coverage of the accumulated history
+  audit.json                public site audit (piece 9, best effort)
+  bootstrap.json            proposed starter keywords (piece 9, proposal only)
 
 Google libraries are imported lazily so transforms and tests run without
 them installed.
@@ -167,6 +169,38 @@ def collect_signals_best_effort(output_dir, run_date):
         print(f"Signals skipped this run: {error}")
 
 
+def write_audit_bootstrap_best_effort(output, property_url):
+    """Site audit + keyword bootstrap (piece 9) — best effort, and the
+    audit needs NO Search Console access: it crawls the public site
+    derived from the property (or the SITE_URL override)."""
+    try:
+        from audit import derive_site_url, run_audit
+
+        site_url = derive_site_url(property_url, os.environ.get("SITE_URL"))
+        audit_doc = run_audit(site_url)
+        write_json(Path(output) / "audit.json", audit_doc)
+        print(
+            f"Site audit written for {site_url}: {audit_doc['pagesAudited']} pages, "
+            f"{audit_doc['summary']['warnings']} warnings, {audit_doc['summary']['infos']} infos"
+        )
+    except Exception as error:  # noqa: BLE001 - best effort by design
+        print(f"Site audit skipped this run: {error}")
+        return
+    try:
+        from bootstrap import build_bootstrap
+
+        keywords_path = Path(__file__).resolve().parent / "tracked_keywords.json"
+        tracked = json.loads(keywords_path.read_text(encoding="utf-8"))
+        bootstrap_doc = build_bootstrap(audit_doc, tracked)
+        write_json(Path(output) / "bootstrap.json", bootstrap_doc)
+        print(
+            f"Keyword bootstrap written: {len(bootstrap_doc['proposals'])} proposals "
+            "(proposal only — tracked_keywords.json is never modified)"
+        )
+    except Exception as error:  # noqa: BLE001 - best effort by design
+        print(f"Keyword bootstrap skipped this run: {error}")
+
+
 def main():
     service_account_info = json.loads(os.environ["SERVICE_ACCOUNT_JSON"])
     property_url = os.environ["GSC_PROPERTY_URL"]
@@ -178,6 +212,7 @@ def main():
         f"{snapshot['overview']['clicks']} clicks"
     )
     collect_signals_best_effort(output_dir, snapshot["runDate"])
+    write_audit_bootstrap_best_effort(output_dir, property_url)
 
 
 if __name__ == "__main__":
