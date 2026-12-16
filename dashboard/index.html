@@ -55,6 +55,22 @@
     <div id="opportunities"><p class="muted">Loading opportunities…</p></div>
   </section>
 
+  <section aria-label="Connect your data" class="connect">
+    <h2>Connect your data</h2>
+    <p class="muted">By default this dashboard shows fictional demo data. To see your own, create a GitHub fine-grained personal access token (GitHub → Settings → Developer settings → Fine-grained tokens) limited to your private data repo only, with the <strong>Contents: Read-only</strong> permission, and paste it here. The token is stored only in this browser (localStorage), is sent only to GitHub as an authorization header, and never leaves your machine otherwise.</p>
+    <p id="connection-status" class="muted" role="status">Not connected — showing fictional demo data.</p>
+    <label>Data repository
+      <input id="data-repo" type="text" value="DukeofDev/seolibre-data" autocomplete="off" spellcheck="false">
+    </label>
+    <label>GitHub token (read-only)
+      <input id="data-token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="connect-actions">
+      <button id="data-connect" type="button">Connect</button>
+      <button id="data-disconnect" type="button">Use demo data</button>
+    </div>
+  </section>
+
   <p id="status" class="muted" role="status"></p>
 
   <details class="fr">
@@ -64,6 +80,7 @@
 </main>
 
 <script src="config.js"></script>
+<script src="data-source.js"></script>
 <script src="metrics.js"></script>
 <script src="signals.js"></script>
 <script src="app.js"></script>
