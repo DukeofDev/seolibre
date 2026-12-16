@@ -3,8 +3,15 @@
 (function () {
   "use strict";
   var M = window.SEOLibreMetrics;
-  var base = (window.SEOLIBRE_CONFIG || {}).dataSourceBaseUrl || "../data/demo/";
+  var DS = window.SEOLibreDataSource;
+  // Demo data by default; a stored "Connect your data" connection (token in
+  // this browser's localStorage only) switches every fetch to the private repo.
+  var source = DS.resolveSource(window.SEOLIBRE_CONFIG || {}, DS.loadConnection());
   var state = { history: [], snapshot: null, range: 28 };
+
+  function fetchData(path) {
+    return DS.fetchJson(source, path, function (url, options) { return window.fetch(url, options); });
+  }
 
   function fmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
   function fmtCtr(v) { return (v * 100).toFixed(1) + "%"; }
@@ -118,7 +125,7 @@
   }
 
   function loadSignals() {
-    fetch(base + "signals.json").then(function (r) { return r.ok ? r.json() : null; })
+    fetchData("signals.json")
       .then(renderSignals)
       .catch(function () { renderSignals(null); });
   }
@@ -130,21 +137,24 @@
 
   function load() {
     Promise.all([
-      fetch(base + "history/daily.json").then(function (r) { if (!r.ok) throw new Error("history"); return r.json(); }),
-      fetch(base + "meta.json").then(function (r) { if (!r.ok) throw new Error("meta"); return r.json(); })
+      fetchData("history/daily.json"),
+      fetchData("meta.json")
     ]).then(function (results) {
       state.history = results[0] || [];
       var meta = results[1] || {};
       document.getElementById("property-line").textContent =
         (meta.property || "Unknown property") + " — " + (meta.totalDays || state.history.length) + " days of history" +
-        (meta.lastRunDate ? ", last updated " + meta.lastRunDate : "") + (base.indexOf("demo") !== -1 ? " (demo data)" : "");
+        (meta.lastRunDate ? ", last updated " + meta.lastRunDate : "") +
+        (source.mode === "demo" ? " (demo data)" : " (private repo: " + source.repo + ")");
       var snapshotFile = M.latestSnapshotFile(meta);
       if (!snapshotFile) { render(); return; }
-      return fetch(base + snapshotFile).then(function (r) { return r.ok ? r.json() : null; }).then(function (snap) {
+      return fetchData(snapshotFile).then(function (snap) {
         state.snapshot = snap; render();
-      });
+      }).catch(function () { render(); });
     }).catch(function () {
-      fail("Could not load data from " + base + " — check dataSourceBaseUrl in config.js.");
+      fail(source.mode === "demo"
+        ? "Could not load demo data — check dataSourceBaseUrl in config.js."
+        : "Could not load data from private repo " + source.repo + " — check the token under \"Connect your data\" (read-only, Contents permission).");
     });
   }
 
@@ -173,8 +183,10 @@
 
   function loadOpportunities() {
     var container = document.getElementById("opportunities");
-    fetch(SEOLibreConfig.dataSourceBaseUrl + "opportunities.json")
-      .then(function (r) { return r.ok ? r.json() : null; })
+    // Fixed: this used to read the undefined `SEOLibreConfig`; it now goes
+    // through the same fetchData/source logic as every other file.
+    fetchData("opportunities.json")
+      .then(function (doc) { return doc; }, function () { return null; })
       .then(function (doc) {
         if (!doc) {
           container.innerHTML = "<p class=\"muted\">No opportunities file yet — it is written by the collector on each run.</p>";
@@ -205,6 +217,32 @@
       });
   }
 
+  // "Connect your data" panel: save/clear the private-repo connection.
+  // The token input is never pre-filled with the stored value.
+  function initConnectPanel() {
+    var repoInput = document.getElementById("data-repo");
+    var tokenInput = document.getElementById("data-token");
+    var status = document.getElementById("connection-status");
+    var connection = DS.loadConnection();
+    repoInput.value = connection ? connection.repo : DS.DEFAULT_REPO;
+    status.textContent = connection
+      ? "Connected to private repo " + connection.repo + " — showing your data."
+      : "Not connected — showing fictional demo data.";
+    document.getElementById("data-connect").addEventListener("click", function () {
+      var saved = DS.saveConnectionHere(repoInput.value, tokenInput.value.trim());
+      if (!saved) {
+        status.textContent = "Enter a repository as owner/repo and paste a token first.";
+        return;
+      }
+      window.location.reload();
+    });
+    document.getElementById("data-disconnect").addEventListener("click", function () {
+      DS.clearConnectionHere();
+      window.location.reload();
+    });
+  }
+
+  initConnectPanel();
   load();
   loadSignals();
   loadOpportunities();
