@@ -16,6 +16,34 @@
           "etsySuggestions": { "type": "array", "items": { "type": "string" } },
           "etsyStatus": { "type": "string", "enum": ["ok", "unavailable"] },
           "trendsInterest": { "type": ["integer", "null"] },
+          "trendsRelated": {
+            "description": "Google Trends related queries (piece 8). Null or absent when Trends did not answer (rate-limited); never fabricated.",
+            "type": ["object", "null"],
+            "properties": {
+              "top": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["query", "value"],
+                  "properties": {
+                    "query": { "type": "string" },
+                    "value": { "type": ["integer", "string"] }
+                  }
+                }
+              },
+              "rising": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["query", "value"],
+                  "properties": {
+                    "query": { "type": "string" },
+                    "value": { "type": ["integer", "string"] }
+                  }
+                }
+              }
+            }
+          },
           "enrichedSuggestions": {
             "type": "array",
             "items": {
@@ -25,7 +53,12 @@
                 "text": { "type": "string" },
                 "appearances": { "type": "integer" },
                 "sources": { "type": "array", "items": { "type": "string" } },
-                "isNew": { "type": "boolean" }
+                "isNew": { "type": "boolean" },
+                "intent": {
+                  "description": "Heuristic search-intent label (piece 8, collector/intent.py). Absent in signals written before piece 8.",
+                  "type": "string",
+                  "enum": ["informational", "transactional", "navigational", "other"]
+                }
               }
             }
           }
