@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEOLibre opportunities.json",
+  "type": "object",
+  "required": [
+    "generatedDate",
+    "property",
+    "strikingDistance",
+    "ctrOpportunities",
+    "cannibalization",
+    "keywordScorecard",
+    "suggestedKeywords"
+  ],
+  "properties": {
+    "generatedDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "property": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "object"
+    },
+    "strikingDistance": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "ctrOpportunities": {
+      "type": "object"
+    },
+    "cannibalization": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "keywordScorecard": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "suggestedKeywords": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}
