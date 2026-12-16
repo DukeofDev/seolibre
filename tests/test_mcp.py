@@ -48,6 +48,8 @@ class McpServerTest(unittest.TestCase):
                 "compare_periods",
                 "get_signals",
                 "get_enriched_suggestions",
+                "get_opportunities",
+                "get_keyword_analysis",
             },
         )
 
