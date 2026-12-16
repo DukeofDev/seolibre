@@ -106,14 +106,29 @@ def run(output_dir, property_url, service, today=None):
 
 
 def collect_signals_best_effort(output_dir, run_date):
-    """Signals (piece 3) must never break the Search Console collection."""
+    """Signals (pieces 3-4) must never break the Search Console collection."""
     try:
+        from enrich import enrich_keyword
         from signals import collect_signals
 
         keywords_path = Path(__file__).resolve().parent / "tracked_keywords.json"
         keywords = json.loads(keywords_path.read_text(encoding="utf-8"))
+        signals_path = Path(output_dir) / "signals.json"
+        previous = read_json(signals_path, {"keywords": []})
+        previous_texts = {
+            entry["keyword"]: {
+                item["text"] for item in entry.get("enrichedSuggestions", [])
+            }
+            | set(entry.get("googleSuggestions", []))
+            for entry in previous.get("keywords", [])
+        }
         signals = collect_signals(keywords, run_date)
-        write_json(Path(output_dir) / "signals.json", signals)
+        for entry in signals["keywords"]:
+            entry["enrichedSuggestions"] = enrich_keyword(
+                entry["keyword"], previous_texts.get(entry["keyword"], set())
+            )
+        write_json(signals_path, signals)
+        write_json(Path(output_dir) / "signals" / f"{run_date}.json", signals)
         print(f"Signals collected for {len(keywords)} tracked keywords")
     except Exception as error:  # noqa: BLE001 - best effort by design
         print(f"Signals skipped this run: {error}")
