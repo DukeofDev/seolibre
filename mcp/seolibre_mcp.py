@@ -12,7 +12,8 @@ Data source, first match wins:
                          from a base URL (for private data repositories)
 
 Tools: get_overview, get_top_pages, get_top_queries, compare_periods,
-get_signals, get_enriched_suggestions.
+get_signals, get_enriched_suggestions, get_opportunities,
+get_keyword_analysis, get_audit, get_keyword_bootstrap.
 """
 
 from __future__ import annotations
@@ -200,6 +201,28 @@ def tool_get_keyword_analysis(arguments):
     }
 
 
+def tool_get_audit(arguments):
+    doc = read_data("audit.json")
+    return {
+        "siteUrl": doc.get("siteUrl"),
+        "auditedAt": doc.get("auditedAt"),
+        "pagesAudited": doc.get("pagesAudited"),
+        "summary": doc.get("summary", {}),
+        "issues": doc.get("issues", []),
+    }
+
+
+def tool_get_keyword_bootstrap(arguments):
+    doc = read_data("bootstrap.json")
+    return {
+        "generatedAt": doc.get("generatedAt"),
+        "siteUrl": doc.get("siteUrl"),
+        "proposals": doc.get("proposals", []),
+        "alreadyTracked": doc.get("alreadyTracked", []),
+        "note": "Proposal only — the collector never modifies tracked_keywords.json; adopt a keyword by editing that file.",
+    }
+
+
 TOOLS = {
     "get_overview": {
         "description": "Totals and daily rows for the last N days of Search Console history.",
@@ -250,6 +273,16 @@ TOOLS = {
             "properties": {"limit": {"type": "integer", "default": 10}},
         },
         "handler": tool_get_keyword_analysis,
+    },
+    "get_audit": {
+        "description": "Site audit (public crawl, no Search Console data): pages audited, warning/info counts and every issue with its suggested fix.",
+        "schema": {"type": "object", "properties": {}},
+        "handler": tool_get_audit,
+    },
+    "get_keyword_bootstrap": {
+        "description": "Proposed starter keywords to track, ranked by a transparent score (demand proxy + intent + page fit), with the reason for each. Proposal only.",
+        "schema": {"type": "object", "properties": {}},
+        "handler": tool_get_keyword_bootstrap,
     },
     "get_enriched_suggestions": {
         "description": "Enriched suggestions ranked by appearance frequency (demand proxy). Optionally filter to one keyword.",
