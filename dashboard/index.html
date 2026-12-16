@@ -35,11 +35,13 @@
 
   <section aria-label="Top pages">
     <h2>Top pages</h2>
+    <button id="csv-top-pages" class="csv-button" type="button">Download CSV</button>
     <table id="top-pages"><thead><tr><th>Page</th><th>Clicks</th><th>Impr.</th><th>CTR</th><th>Pos.</th></tr></thead><tbody></tbody></table>
   </section>
 
   <section aria-label="Top queries">
     <h2>Top queries</h2>
+    <button id="csv-top-queries" class="csv-button" type="button">Download CSV</button>
     <table id="top-queries"><thead><tr><th>Query</th><th>Clicks</th><th>Impr.</th><th>CTR</th><th>Pos.</th></tr></thead><tbody></tbody></table>
   </section>
 
@@ -52,6 +54,7 @@
   <section aria-label="Opportunities">
     <h2>Opportunities &amp; best keywords</h2>
     <p class="muted">Computed from this site's own Search Console data: queries close to page one, titles underperforming their position, pages competing with each other, and a transparent keyword score (50% demand, 30% position, 20% CTR).</p>
+    <button id="csv-scorecard" class="csv-button" type="button">Download keyword scorecard CSV</button>
     <div id="opportunities"><p class="muted">Loading opportunities…</p></div>
   </section>
 
@@ -83,6 +86,7 @@
 <script src="data-source.js"></script>
 <script src="metrics.js"></script>
 <script src="signals.js"></script>
+<script src="csv.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
