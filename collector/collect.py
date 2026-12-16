@@ -54,7 +54,7 @@ def fetch_search_console(service, property_url, start_date, end_date):
         )
         return response.get("rows", [])
 
-    return query(["date"]), query(["page"]), query(["query"])
+    return query(["date"]), query(["page"]), query(["query"]), query(["query", "page"])
 
 
 def build_service(service_account_info):
@@ -86,7 +86,7 @@ def run(output_dir, property_url, service, today=None):
     end_date = today - timedelta(days=1)
     start_date = end_date - timedelta(days=FETCH_WINDOW_DAYS - 1)
 
-    raw_daily, raw_pages, raw_queries = fetch_search_console(
+    raw_daily, raw_pages, raw_queries, raw_query_pages = fetch_search_console(
         service, property_url, start_date, end_date
     )
     daily = daily_rows(raw_daily)
@@ -102,7 +102,40 @@ def run(output_dir, property_url, service, today=None):
     snapshot = build_snapshot(run_date, property_url, daily, pages, queries)
     write_json(output / "snapshots" / f"{run_date}.json", snapshot)
     write_json(output / "meta.json", build_meta(property_url, history, run_date))
+    write_opportunities_best_effort(
+        output, run_date, property_url, raw_queries, raw_pages, raw_query_pages
+    )
     return snapshot
+
+
+def write_opportunities_best_effort(output, run_date, property_url, raw_queries, raw_pages, raw_query_pages):
+    """Opportunities/keyword analysis (piece 6) — best effort, like signals."""
+    try:
+        from analysis import build_opportunities
+
+        queries = ranked_rows(raw_queries, "query", limit=500)
+        pages = ranked_rows(raw_pages, "page", limit=500)
+        query_pages = [
+            {
+                "query": row["keys"][0],
+                "page": row["keys"][1],
+                "clicks": int(row.get("clicks", 0)),
+                "impressions": int(row.get("impressions", 0)),
+                "ctr": round(float(row.get("ctr", 0.0)), 6),
+                "position": round(float(row.get("position", 0.0)), 2),
+            }
+            for row in raw_query_pages
+        ]
+        keywords_path = Path(__file__).resolve().parent / "tracked_keywords.json"
+        tracked = json.loads(keywords_path.read_text(encoding="utf-8"))
+        signals_doc = read_json(output / "signals.json", {"keywords": []})
+        doc = build_opportunities(
+            run_date, property_url, queries, pages, query_pages, signals_doc, tracked
+        )
+        write_json(output / "opportunities.json", doc)
+        print("Opportunities analysis written")
+    except Exception as error:  # noqa: BLE001 - best effort by design
+        print(f"Opportunities skipped this run: {error}")
 
 
 def collect_signals_best_effort(output_dir, run_date):
