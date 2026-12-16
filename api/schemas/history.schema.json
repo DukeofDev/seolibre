@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEOLibre history/daily.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "date",
+      "clicks",
+      "impressions",
+      "ctr",
+      "position"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "format": "date"
+      },
+      "clicks": {
+        "type": "integer"
+      },
+      "impressions": {
+        "type": "integer"
+      },
+      "ctr": {
+        "type": "number"
+      },
+      "position": {
+        "type": "number"
+      }
+    }
+  }
+}
