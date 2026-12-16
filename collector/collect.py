@@ -105,6 +105,20 @@ def run(output_dir, property_url, service, today=None):
     return snapshot
 
 
+def collect_signals_best_effort(output_dir, run_date):
+    """Signals (piece 3) must never break the Search Console collection."""
+    try:
+        from signals import collect_signals
+
+        keywords_path = Path(__file__).resolve().parent / "tracked_keywords.json"
+        keywords = json.loads(keywords_path.read_text(encoding="utf-8"))
+        signals = collect_signals(keywords, run_date)
+        write_json(Path(output_dir) / "signals.json", signals)
+        print(f"Signals collected for {len(keywords)} tracked keywords")
+    except Exception as error:  # noqa: BLE001 - best effort by design
+        print(f"Signals skipped this run: {error}")
+
+
 def main():
     service_account_info = json.loads(os.environ["SERVICE_ACCOUNT_JSON"])
     property_url = os.environ["GSC_PROPERTY_URL"]
@@ -115,6 +129,7 @@ def main():
         f"Collected {snapshot['overview']['days']} days for {property_url}: "
         f"{snapshot['overview']['clicks']} clicks"
     )
+    collect_signals_best_effort(output_dir, snapshot["runDate"])
 
 
 if __name__ == "__main__":
