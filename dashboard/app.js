@@ -100,6 +100,19 @@
         p.textContent = "Etsy: unavailable this run (Etsy often blocks automated suggestions).";
         block.appendChild(p);
       }
+      var enriched = entry.enrichedSuggestions || [];
+      if (enriched.length) {
+        var heading = document.createElement("p");
+        heading.textContent = "Enriched (ranked by appearances across expansions and sources — a demand proxy, not a volume):";
+        block.appendChild(heading);
+        var list = document.createElement("ul");
+        enriched.slice(0, 10).forEach(function (item) {
+          var li = document.createElement("li");
+          li.textContent = item.text + " — " + item.appearances + "× (" + item.sources.join(", ") + ")" + (item.isNew ? " — NEW" : "");
+          list.appendChild(li);
+        });
+        block.appendChild(list);
+      }
       container.appendChild(block);
     });
   }
