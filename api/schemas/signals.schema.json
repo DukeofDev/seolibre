@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEOLibre signals.json",
+  "type": "object",
+  "required": ["generatedDate", "keywords"],
+  "properties": {
+    "generatedDate": { "type": "string", "format": "date" },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["keyword", "googleSuggestions", "etsyStatus", "trendsInterest"],
+        "properties": {
+          "keyword": { "type": "string" },
+          "googleSuggestions": { "type": "array", "items": { "type": "string" } },
+          "etsySuggestions": { "type": "array", "items": { "type": "string" } },
+          "etsyStatus": { "type": "string", "enum": ["ok", "unavailable"] },
+          "trendsInterest": { "type": ["integer", "null"] },
+          "enrichedSuggestions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "appearances", "sources"],
+              "properties": {
+                "text": { "type": "string" },
+                "appearances": { "type": "integer" },
+                "sources": { "type": "array", "items": { "type": "string" } },
+                "isNew": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
