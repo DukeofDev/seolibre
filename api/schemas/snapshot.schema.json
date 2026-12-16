@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEOLibre snapshots/YYYY-MM-DD.json",
+  "type": "object",
+  "required": [
+    "runDate",
+    "property",
+    "overview",
+    "daily",
+    "topPages",
+    "topQueries"
+  ],
+  "properties": {
+    "runDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "property": {
+      "type": "string"
+    },
+    "overview": {
+      "type": "object",
+      "required": [
+        "clicks",
+        "impressions",
+        "ctr",
+        "position",
+        "days"
+      ],
+      "properties": {
+        "clicks": {
+          "type": "integer"
+        },
+        "impressions": {
+          "type": "integer"
+        },
+        "ctr": {
+          "type": "number",
+          "description": "Fraction between 0 and 1"
+        },
+        "position": {
+          "type": "number"
+        },
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "daily": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "topPages": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "topQueries": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}
