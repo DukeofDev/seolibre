@@ -11,6 +11,8 @@ SEOLibre has no server and no API keys of its own. **The data files are the API*
 | `snapshots/YYYY-MM-DD.json` | Full detail of one collection run: overview, daily rows, top pages, top queries | [snapshot.schema.json](schemas/snapshot.schema.json) |
 | `signals.json` | Latest keyword signals: raw suggestions, enriched suggestions, Trends interest | [signals.schema.json](schemas/signals.schema.json) |
 | `signals/YYYY-MM-DD.json` | The signals document of one run (time series) | [signals.schema.json](schemas/signals.schema.json) |
+| `opportunities.json` | Opportunities and best-keywords analysis from the latest data: striking distance, CTR opportunities, cannibalization, keyword scorecard, suggested keywords | [opportunities.schema.json](schemas/opportunities.schema.json) |
+| `opportunities.json` | Opportunities and best-keywords analysis from the latest snapshot: striking distance, CTR opportunities, cannibalization, keyword scorecard, suggested keywords | [opportunities.schema.json](schemas/opportunities.schema.json) |
 
 ## Reading the data
 
