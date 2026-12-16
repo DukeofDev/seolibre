@@ -21,6 +21,9 @@ th:first-child, td:first-child { text-align: left; word-break: break-all; }
 details.fr { margin-top: 24px; }
 .csv-button { min-height: 36px; margin: 0 0 8px; padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(128,128,128,.4); background: transparent; font-size: .9rem; cursor: pointer; }
 .intent-heading { font-weight: 600; margin: 10px 0 4px; }
+.audit-issue { margin: 6px 0; }
+.audit-issue.severity-warning strong { color: #b42318; }
+.audit-issue.severity-info strong { color: #2563eb; }
 .connect label { display: block; margin: 10px 0; font-size: .92rem; }
 .connect input { display: block; width: 100%; margin-top: 4px; min-height: 44px; padding: 8px; border-radius: 10px; border: 1px solid rgba(128,128,128,.4); background: transparent; font-size: 1rem; }
 .connect-actions { display: flex; gap: 8px; margin-top: 10px; }
