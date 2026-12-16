@@ -45,7 +45,8 @@
 
   <section aria-label="Signals">
     <h2>Signals</h2>
-    <p class="muted">Coming in piece 3: Google Trends (relative interest only) and Google/Etsy suggestions for tracked keywords.</p>
+    <p class="muted">What people actually type, for the keywords tracked in <code>collector/tracked_keywords.json</code>. Trends is relative interest (0–100), never search volume.</p>
+    <div id="signals"><p class="muted">Loading signals…</p></div>
   </section>
 
   <p id="status" class="muted" role="status"></p>
@@ -58,6 +59,7 @@
 
 <script src="config.js"></script>
 <script src="metrics.js"></script>
+<script src="signals.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
