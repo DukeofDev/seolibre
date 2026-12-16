@@ -11,6 +11,8 @@ from enrich import (  # noqa: E402
     expansion_queries,
     mark_new,
     parse_amazon_payload,
+    parse_bing_html,
+    parse_ecosia_payload,
     parse_list_payload,
 )
 
@@ -32,6 +34,17 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(parse_list_payload(["q", ["a", "b"]]), ["a", "b"])
         self.assertEqual(parse_list_payload("not json"), [])
         self.assertEqual(parse_list_payload('["q", ["x"]]'), ["x"])
+
+    def test_ecosia_payload(self):
+        self.assertEqual(
+            parse_ecosia_payload({"query": "q", "suggestions": ["a", "b"]}), ["a", "b"]
+        )
+        self.assertEqual(parse_ecosia_payload("nope"), [])
+
+    def test_bing_html(self):
+        html = '<li query="task manager apps"></li><li query="fish &amp; chips"></li>'
+        self.assertEqual(parse_bing_html(html), ["task manager apps", "fish & chips"])
+        self.assertEqual(parse_bing_html(""), [])
 
     def test_amazon_payload(self):
         payload = {"suggestions": [{"value": "task manager"}, {"value": "task planner"}, {"nope": 1}]}
