@@ -1,0 +1,108 @@
+{
+  "runDate": "2026-11-25",
+  "property": "sc-domain:demo.example.com",
+  "overview": {
+    "clicks": 369,
+    "impressions": 7940,
+    "ctr": 0.046474,
+    "position": 11.19,
+    "days": 7
+  },
+  "daily": [
+    {
+      "clicks": 41,
+      "ctr": 0.041837,
+      "date": "2026-11-18",
+      "impressions": 980,
+      "position": 12.4
+    },
+    {
+      "clicks": 45,
+      "ctr": 0.044118,
+      "date": "2026-11-19",
+      "impressions": 1020,
+      "position": 11.9
+    },
+    {
+      "clicks": 52,
+      "ctr": 0.046847,
+      "date": "2026-11-20",
+      "impressions": 1110,
+      "position": 11.2
+    },
+    {
+      "clicks": 49,
+      "ctr": 0.045581,
+      "date": "2026-11-21",
+      "impressions": 1075,
+      "position": 11.5
+    },
+    {
+      "clicks": 58,
+      "ctr": 0.048173,
+      "date": "2026-11-22",
+      "impressions": 1204,
+      "position": 10.8
+    },
+    {
+      "clicks": 63,
+      "ctr": 0.048837,
+      "date": "2026-11-23",
+      "impressions": 1290,
+      "position": 10.4
+    },
+    {
+      "clicks": 61,
+      "ctr": 0.048374,
+      "date": "2026-11-24",
+      "impressions": 1261,
+      "position": 10.6
+    }
+  ],
+  "topPages": [
+    {
+      "page": "https://demo.example.com/",
+      "clicks": 120,
+      "impressions": 2100,
+      "ctr": 0.057143,
+      "position": 8.2
+    },
+    {
+      "page": "https://demo.example.com/pricing",
+      "clicks": 84,
+      "impressions": 1600,
+      "ctr": 0.0525,
+      "position": 9.7
+    },
+    {
+      "page": "https://demo.example.com/blog/getting-started",
+      "clicks": 61,
+      "impressions": 1300,
+      "ctr": 0.046923,
+      "position": 11.1
+    }
+  ],
+  "topQueries": [
+    {
+      "query": "demo task app",
+      "clicks": 96,
+      "impressions": 1800,
+      "ctr": 0.053333,
+      "position": 7.9
+    },
+    {
+      "query": "free checklist tool",
+      "clicks": 72,
+      "impressions": 1500,
+      "ctr": 0.048,
+      "position": 10.3
+    },
+    {
+      "query": "shared to do list",
+      "clicks": 55,
+      "impressions": 1200,
+      "ctr": 0.045833,
+      "position": 11.8
+    }
+  ]
+}
