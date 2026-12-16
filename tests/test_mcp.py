@@ -50,6 +50,8 @@ class McpServerTest(unittest.TestCase):
                 "get_enriched_suggestions",
                 "get_opportunities",
                 "get_keyword_analysis",
+                "get_audit",
+                "get_keyword_bootstrap",
             },
         )
 
@@ -82,6 +84,24 @@ class McpServerTest(unittest.TestCase):
         enriched = call(5, "get_enriched_suggestions", {"keyword": "adhd task app"})
         self.assertEqual(len(enriched["keywords"]), 1)
         self.assertTrue(enriched["keywords"][0]["enrichedSuggestions"])
+
+        # Piece 9: the demo audit/bootstrap are a REAL crawl of
+        # considertaskdone.com shipped in data/demo — assert their shape,
+        # not specific findings (the live site can change).
+        audit = call(6, "get_audit")
+        self.assertEqual(audit["siteUrl"], "https://considertaskdone.com/")
+        self.assertGreater(audit["pagesAudited"], 0)
+        self.assertEqual(
+            audit["summary"]["warnings"] + audit["summary"]["infos"],
+            len(audit["issues"]),
+        )
+
+        bootstrap = call(7, "get_keyword_bootstrap")
+        self.assertEqual(bootstrap["siteUrl"], "https://considertaskdone.com/")
+        self.assertTrue(bootstrap["proposals"])
+        top = bootstrap["proposals"][0]
+        for field in ("keyword", "score", "demandProxy", "intent", "matchingPage", "reason"):
+            self.assertIn(field, top)
 
     def test_unknown_tool_is_an_error(self):
         response = rpc(
