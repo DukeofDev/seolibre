@@ -21,9 +21,10 @@
       "enrichedSuggestions": [
         {
           "text": "task manager app actions",
-          "appearances": 6,
+          "appearances": 7,
           "sources": [
             "duckduckgo",
+            "ecosia",
             "google",
             "google-ca-en",
             "google-ca-fr"
@@ -32,9 +33,10 @@
         },
         {
           "text": "task manager app free",
-          "appearances": 6,
+          "appearances": 7,
           "sources": [
             "duckduckgo",
+            "ecosia",
             "google",
             "google-ca-en",
             "google-ca-fr"
@@ -51,9 +53,10 @@
         },
         {
           "text": "task manager apple",
-          "appearances": 5,
+          "appearances": 6,
           "sources": [
             "duckduckgo",
+            "ecosia",
             "google",
             "google-ca-en",
             "google-ca-fr",
@@ -63,7 +66,7 @@
         },
         {
           "text": "task manager app",
-          "appearances": 4,
+          "appearances": 5,
           "sources": [
             "google",
             "google-ca-en",
@@ -74,12 +77,23 @@
         },
         {
           "text": "task manager apple mac",
-          "appearances": 4,
+          "appearances": 5,
           "sources": [
             "duckduckgo",
+            "ecosia",
             "google",
             "google-ca-en",
             "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager app download",
+          "appearances": 3,
+          "sources": [
+            "duckduckgo",
+            "ecosia",
+            "google"
           ],
           "isNew": true
         },
@@ -120,6 +134,16 @@
           "isNew": true
         },
         {
+          "text": "task manager app windows 11",
+          "appearances": 3,
+          "sources": [
+            "duckduckgo",
+            "ecosia",
+            "google"
+          ],
+          "isNew": true
+        },
+        {
           "text": "task manager apple shortcut",
           "appearances": 3,
           "sources": [
@@ -144,6 +168,7 @@
           "appearances": 3,
           "sources": [
             "duckduckgo",
+            "ecosia",
             "google"
           ],
           "isNew": true
@@ -176,15 +201,6 @@
           "text": "task manager app design",
           "appearances": 2,
           "sources": [
-            "google"
-          ],
-          "isNew": true
-        },
-        {
-          "text": "task manager app download",
-          "appearances": 2,
-          "sources": [
-            "duckduckgo",
             "google"
           ],
           "isNew": true
@@ -249,20 +265,20 @@
           "isNew": true
         },
         {
-          "text": "task manager app windows 11",
-          "appearances": 2,
-          "sources": [
-            "duckduckgo",
-            "google"
-          ],
-          "isNew": true
-        },
-        {
           "text": "task manager apple macbook",
           "appearances": 2,
           "sources": [
             "google",
             "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "task manager applications",
+          "appearances": 2,
+          "sources": [
+            "duckduckgo",
+            "ecosia"
           ],
           "isNew": true
         },
@@ -277,14 +293,6 @@
         {
           "text": "task manager close app with keyboard",
           "appearances": 2,
-          "sources": [
-            "google"
-          ],
-          "isNew": true
-        },
-        {
-          "text": "app actions task manager virus",
-          "appearances": 1,
           "sources": [
             "google"
           ],
@@ -853,12 +861,581 @@
       ]
     },
     {
-      "keyword": "sublimation png bundle",
-      "googleSuggestions": [],
+      "keyword": "sublimation png",
+      "googleSuggestions": [
+        "sublimation png",
+        "sublimation png design",
+        "sublimation png files",
+        "sublimation png or svg",
+        "sublimation png free",
+        "sublimation png images",
+        "sublimation png meaning",
+        "sublimation png for tumblers",
+        "sublimation png for shirts",
+        "png sublimation designs free download"
+      ],
       "etsySuggestions": [],
       "etsyStatus": "unavailable",
       "trendsInterest": null,
-      "enrichedSuggestions": []
+      "enrichedSuggestions": [
+        {
+          "text": "sublimation png or svg",
+          "appearances": 6,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "png sublimation designs free download",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png free",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png images",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png",
+          "appearances": 4,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png design",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png files",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png for shirts",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png for tumblers",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png meaning",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free png sublimation images",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free sublimation designs png for t shirts",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free sublimation png files",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "png free sublimation tumbler designs",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation mug design png free download",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation mug png",
+          "appearances": 2,
+          "sources": [
+            "duckduckgo",
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation png store",
+          "appearances": 2,
+          "sources": [
+            "google",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation t shirt png",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "christmas sublimation png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "etsy sublimation png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free png sublimation designs",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free sublimation designs png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free sublimation designs png free download",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free sublimation png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "full sublimation jersey png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "full sublimation shirt png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "full sublimation t shirt png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "halloween sublimation png",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how to make png for sublimation",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how to print png for sublimation",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "keyword": "sublimation designs",
+      "googleSuggestions": [
+        "sublimation designs",
+        "sublimation designs free",
+        "sublimation designs for shirts",
+        "sublimation designs for tumblers",
+        "sublimation designs free download",
+        "sublimation designs ready to press",
+        "sublimation designs for cups",
+        "sublimation designs for mugs",
+        "sublimation designs uk",
+        "sublimation designs for t shirts"
+      ],
+      "etsySuggestions": [],
+      "etsyStatus": "unavailable",
+      "trendsInterest": null,
+      "enrichedSuggestions": [
+        {
+          "text": "sublimation designs",
+          "appearances": 6,
+          "sources": [
+            "amazon",
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs for tumblers",
+          "appearances": 6,
+          "sources": [
+            "amazon",
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs for mugs",
+          "appearances": 5,
+          "sources": [
+            "amazon",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs for shirts",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs for t shirts",
+          "appearances": 5,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs free",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs ready to press",
+          "appearances": 5,
+          "sources": [
+            "amazon",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs uk",
+          "appearances": 5,
+          "sources": [
+            "duckduckgo",
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how do i create my own sublimation designs",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation design ideas",
+          "appearances": 4,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs for cups",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designs free download",
+          "appearances": 4,
+          "sources": [
+            "google",
+            "google-ca-en",
+            "google-ca-fr"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free sublimation designs downloads",
+          "appearances": 2,
+          "sources": [
+            "google",
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "free sublimation designs downloads pdf",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how do i make my own sublimation design",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "how to create sublimation designs in canva",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "sublimation designing course in sialkot",
+          "appearances": 2,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "apps for sublimation designs",
+          "appearances": 1,
+          "sources": [
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best sublimation design app",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best sublimation design jersey",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best sublimation design software",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best sublimation design software free",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best sublimation design websites",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best sublimation designs",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "best sublimation designs for shirts",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "canva sublimation designs",
+          "appearances": 1,
+          "sources": [
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "cool sublimation designs",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "cool sublimation designs for clothing",
+          "appearances": 1,
+          "sources": [
+            "google"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "create sublimation designs",
+          "appearances": 1,
+          "sources": [
+            "youtube"
+          ],
+          "isNew": true
+        },
+        {
+          "text": "creating sublimation designs in canva",
+          "appearances": 1,
+          "sources": [
+            "youtube"
+          ],
+          "isNew": true
+        }
+      ]
     },
     {
       "keyword": "gang sheet builder",
