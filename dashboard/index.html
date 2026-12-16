@@ -58,6 +58,13 @@
     <div id="opportunities"><p class="muted">Loading opportunities…</p></div>
   </section>
 
+  <section aria-label="Site audit" id="audit-section">
+    <h2>Site audit</h2>
+    <p class="muted">A public crawl of the site itself — no Search Console access needed: titles, descriptions, headings and content checks, plus keyword proposals computed from the site's own pages and real autocomplete demand.</p>
+    <div id="audit"><p class="muted">Loading audit…</p></div>
+    <div id="bootstrap"></div>
+  </section>
+
   <section aria-label="Connect your data" class="connect">
     <h2>Connect your data</h2>
     <p class="muted">By default this dashboard shows fictional demo data. To see your own, create a GitHub fine-grained personal access token (GitHub → Settings → Developer settings → Fine-grained tokens) limited to your private data repo only, with the <strong>Contents: Read-only</strong> permission, and paste it here. The token is stored only in this browser (localStorage), is sent only to GitHub as an authorization header, and never leaves your machine otherwise.</p>
@@ -86,6 +93,7 @@
 <script src="data-source.js"></script>
 <script src="metrics.js"></script>
 <script src="signals.js"></script>
+<script src="audit.js"></script>
 <script src="csv.js"></script>
 <script src="app.js"></script>
 </body>
