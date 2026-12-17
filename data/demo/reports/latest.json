@@ -1,0 +1,526 @@
+{
+  "reportDate": "2026-11-29",
+  "generatedAt": "2026-11-29",
+  "property": "sc-domain:demo.example.com",
+  "siteUrl": "https://considertaskdone.com/",
+  "overview": {
+    "currentPeriod": {
+      "startDate": "2026-11-18",
+      "endDate": "2026-11-24",
+      "days": 7,
+      "totals": {
+        "clicks": 369,
+        "impressions": 7940,
+        "ctr": 0.0465,
+        "avgPosition": 11.2
+      }
+    },
+    "previousPeriod": null,
+    "changePercent": null,
+    "enoughData": false,
+    "note": "Not enough data yet: only 7 day(s) of history, so there is no previous 7-day period to compare against."
+  },
+  "signals": {
+    "latestDate": "2026-11-25",
+    "previousDate": null,
+    "keywords": [
+      {
+        "keyword": "task manager app",
+        "trendsLatest": null,
+        "trendsPrevious": null,
+        "trendsChange": null,
+        "googleSuggestions": 10,
+        "googleSuggestionsPrevious": null,
+        "newSuggestions": [
+          "task manager app actions",
+          "task manager app free",
+          "task manager app history",
+          "task manager apple",
+          "task manager app",
+          "task manager apple mac",
+          "task manager app download",
+          "task manager app for android",
+          "task manager app mac",
+          "task manager app ui",
+          "task manager app ui design",
+          "task manager app windows 11",
+          "task manager apple shortcut",
+          "task manager application",
+          "task manager apps",
+          "best task manager app for iphone",
+          "best task manager app for windows",
+          "task manager app apple",
+          "task manager app design",
+          "task manager app for employees",
+          "task manager app for iphone",
+          "task manager app for windows",
+          "task manager app github",
+          "task manager app history tab",
+          "task manager app python",
+          "task manager app windows",
+          "task manager apple macbook",
+          "task manager applications",
+          "task manager apps and background processes",
+          "task manager close app with keyboard"
+        ],
+        "topEnriched": {
+          "text": "task manager app actions",
+          "appearances": 7
+        },
+        "topEnrichedPrevious": null
+      },
+      {
+        "keyword": "shared task list app",
+        "trendsLatest": null,
+        "trendsPrevious": null,
+        "trendsChange": null,
+        "googleSuggestions": 10,
+        "googleSuggestionsPrevious": null,
+        "newSuggestions": [
+          "shared task list app",
+          "shared task list app free",
+          "shared task list",
+          "shared task list app google",
+          "shared todo list app for android and iphone",
+          "joint task list app",
+          "shared task list apple",
+          "shared task management app",
+          "shared todo list app",
+          "best free shared task list app",
+          "best shared task list app",
+          "shared job list app",
+          "shared todo list apple",
+          "shared calendar and task list app",
+          "shared task manager app free",
+          "shared to do list app for couples",
+          "shared to do list app for couples free",
+          "shared to do list app for friends",
+          "shared to do list app for work",
+          "activities common app examples",
+          "best free team task management app",
+          "best group task management app",
+          "best group to do list app",
+          "best shared family to do list app",
+          "best shared task manager app",
+          "best shared to do list app for couples",
+          "best shared to do list app for iphone",
+          "best shared to.do.list app reddit",
+          "free shared task list app",
+          "free shared task manager app"
+        ],
+        "topEnriched": {
+          "text": "shared task list app",
+          "appearances": 14
+        },
+        "topEnrichedPrevious": null
+      },
+      {
+        "keyword": "adhd task app",
+        "trendsLatest": null,
+        "trendsPrevious": null,
+        "trendsChange": null,
+        "googleSuggestions": 10,
+        "googleSuggestionsPrevious": null,
+        "newSuggestions": [
+          "adhd task list",
+          "adhd task management apps",
+          "adhd routine apps",
+          "adhd task management app free",
+          "adhd task app",
+          "adhd task app free",
+          "adhd task app game",
+          "adhd task app kids",
+          "adhd task app reddit",
+          "adhd task management app",
+          "adhd schedule app",
+          "adhd task management app free for adults",
+          "adhd todo app reddit",
+          "best adhd task management app",
+          "best adhd task management app free",
+          "best adhd task management app reddit",
+          "adhd task apps for adults",
+          "adhd to do app",
+          "adhd to-do list app",
+          "best adhd task app",
+          "best adhd task app free",
+          "best app adhd task list organization",
+          "adhd list app",
+          "adhd starting tasks",
+          "adhd task app for kids",
+          "adhd task list app",
+          "adhd task management app reddit",
+          "adhd to do list app free",
+          "adhd to do list app reddit",
+          "is there an app for adhd"
+        ],
+        "topEnriched": {
+          "text": "adhd task list",
+          "appearances": 15
+        },
+        "topEnrichedPrevious": null
+      },
+      {
+        "keyword": "sublimation png",
+        "trendsLatest": null,
+        "trendsPrevious": null,
+        "trendsChange": null,
+        "googleSuggestions": 10,
+        "googleSuggestionsPrevious": null,
+        "newSuggestions": [
+          "sublimation png or svg",
+          "png sublimation designs free download",
+          "sublimation png free",
+          "sublimation png images",
+          "sublimation png",
+          "sublimation png design",
+          "sublimation png files",
+          "sublimation png for shirts",
+          "sublimation png for tumblers",
+          "sublimation png meaning",
+          "free png sublimation images",
+          "free sublimation designs png for t shirts",
+          "free sublimation png files",
+          "png free sublimation tumbler designs",
+          "sublimation mug design png free download",
+          "sublimation mug png",
+          "sublimation png store",
+          "sublimation t shirt png",
+          "christmas sublimation png",
+          "etsy sublimation png",
+          "free png sublimation designs",
+          "free sublimation designs png",
+          "free sublimation designs png free download",
+          "free sublimation png",
+          "full sublimation jersey png",
+          "full sublimation shirt png",
+          "full sublimation t shirt png",
+          "halloween sublimation png",
+          "how to make png for sublimation",
+          "how to print png for sublimation"
+        ],
+        "topEnriched": {
+          "text": "sublimation png or svg",
+          "appearances": 6
+        },
+        "topEnrichedPrevious": null
+      },
+      {
+        "keyword": "sublimation designs",
+        "trendsLatest": null,
+        "trendsPrevious": null,
+        "trendsChange": null,
+        "googleSuggestions": 10,
+        "googleSuggestionsPrevious": null,
+        "newSuggestions": [
+          "sublimation designs",
+          "sublimation designs for tumblers",
+          "sublimation designs for mugs",
+          "sublimation designs for shirts",
+          "sublimation designs for t shirts",
+          "sublimation designs free",
+          "sublimation designs ready to press",
+          "sublimation designs uk",
+          "how do i create my own sublimation designs",
+          "sublimation design ideas",
+          "sublimation designs for cups",
+          "sublimation designs free download",
+          "free sublimation designs downloads",
+          "free sublimation designs downloads pdf",
+          "how do i make my own sublimation design",
+          "how to create sublimation designs in canva",
+          "sublimation designing course in sialkot",
+          "apps for sublimation designs",
+          "best sublimation design app",
+          "best sublimation design jersey",
+          "best sublimation design software",
+          "best sublimation design software free",
+          "best sublimation design websites",
+          "best sublimation designs",
+          "best sublimation designs for shirts",
+          "canva sublimation designs",
+          "cool sublimation designs",
+          "cool sublimation designs for clothing",
+          "create sublimation designs",
+          "creating sublimation designs in canva"
+        ],
+        "topEnriched": {
+          "text": "sublimation designs",
+          "appearances": 6
+        },
+        "topEnrichedPrevious": null
+      },
+      {
+        "keyword": "gang sheet builder",
+        "trendsLatest": null,
+        "trendsPrevious": null,
+        "trendsChange": null,
+        "googleSuggestions": 10,
+        "googleSuggestionsPrevious": null,
+        "newSuggestions": [
+          "gang sheet meaning",
+          "what is a gang in construction",
+          "what is a gang sheet",
+          "gang sheet builder free download",
+          "gang sheet builder",
+          "gang sheet builder app",
+          "gang sheet builder app free download",
+          "gang sheet builder free",
+          "gang sheet builder free online",
+          "gang sheet builder software",
+          "gang sheet builder software free download",
+          "best free gang sheet builder online",
+          "gang sheet builder canva",
+          "gang sheet builder for shopify",
+          "how to create a gang sheet",
+          "ninja transfers dtf gang sheet builder in multicolor",
+          "best free gang sheet builder",
+          "dtf gang sheet builder near me",
+          "dtf transfer online gang sheet builder pro for clothing",
+          "gang sheet builder for my website",
+          "gang sheet builder shopify",
+          "how to add gang sheet builder to website",
+          "how to use gang sheet builder",
+          "bags gang sheet builder software",
+          "best dtf gang sheet builder",
+          "best gang sheet builder",
+          "best gang sheet builder for shopify",
+          "dtf gang sheet builder for my website",
+          "dtf gang sheet builder software",
+          "dtf gang sheet builder software free download"
+        ],
+        "topEnriched": {
+          "text": "gang sheet meaning",
+          "appearances": 8
+        },
+        "topEnrichedPrevious": null
+      }
+    ]
+  },
+  "opportunities": {
+    "generatedDate": "2026-11-25",
+    "strikingDistance": [
+      {
+        "query": "free checklist tool",
+        "clicks": 72,
+        "impressions": 1500,
+        "ctr": 0.048,
+        "position": 10.3
+      },
+      {
+        "query": "shared to do list",
+        "clicks": 55,
+        "impressions": 1200,
+        "ctr": 0.045833,
+        "position": 11.8
+      }
+    ],
+    "ctrOpportunities": [],
+    "keywordScorecard": [
+      {
+        "query": "demo task app",
+        "clicks": 96,
+        "impressions": 1800,
+        "ctr": 0.053333,
+        "position": 7.9,
+        "score": 82.4,
+        "verdict": "Strong",
+        "isOpportunity": false
+      },
+      {
+        "query": "free checklist tool",
+        "clicks": 72,
+        "impressions": 1500,
+        "ctr": 0.048,
+        "position": 10.3,
+        "score": 69.5,
+        "verdict": "Grow",
+        "isOpportunity": true
+      },
+      {
+        "query": "shared to do list",
+        "clicks": 55,
+        "impressions": 1200,
+        "ctr": 0.045833,
+        "position": 11.8,
+        "score": 59.1,
+        "verdict": "Grow",
+        "isOpportunity": true
+      }
+    ],
+    "suggestedKeywords": [
+      {
+        "keyword": "task manager app actions",
+        "source": "suggestions",
+        "appearances": 7
+      },
+      {
+        "keyword": "task manager app free",
+        "source": "suggestions",
+        "appearances": 7
+      },
+      {
+        "keyword": "task manager app history",
+        "source": "suggestions",
+        "appearances": 6
+      },
+      {
+        "keyword": "task manager apple",
+        "source": "suggestions",
+        "appearances": 6
+      },
+      {
+        "keyword": "task manager apple mac",
+        "source": "suggestions",
+        "appearances": 5
+      }
+    ],
+    "cannibalizationCount": 0
+  },
+  "audit": {
+    "siteUrl": "https://considertaskdone.com/",
+    "auditedAt": "2026-12-16",
+    "pagesAudited": 17,
+    "warnings": 3,
+    "infos": 0,
+    "issues": [
+      {
+        "rule": "thin-content",
+        "severity": "warning",
+        "page": "https://considertaskdone.com/faq/",
+        "message": "The page has roughly 240 words of visible text (under 300).",
+        "suggestion": "Expand the page with genuinely useful content, or merge it into a stronger page."
+      },
+      {
+        "rule": "thin-content",
+        "severity": "warning",
+        "page": "https://considertaskdone.com/fr/faq/",
+        "message": "The page has roughly 263 words of visible text (under 300).",
+        "suggestion": "Expand the page with genuinely useful content, or merge it into a stronger page."
+      },
+      {
+        "rule": "thin-content",
+        "severity": "warning",
+        "page": "https://considertaskdone.com/fr/about/",
+        "message": "The page has roughly 159 words of visible text (under 300).",
+        "suggestion": "Expand the page with genuinely useful content, or merge it into a stronger page."
+      }
+    ],
+    "changes": null
+  },
+  "coverage": {
+    "siteUrl": "https://considertaskdone.com/",
+    "checkedAt": "2026-11-29",
+    "pagesChecked": 17,
+    "pagesFailed": 0,
+    "keywords": [
+      {
+        "keyword": "task manager app",
+        "verdict": "no-page",
+        "bestPage": null,
+        "pagesWithPhrase": 0
+      },
+      {
+        "keyword": "shared task list app",
+        "verdict": "no-page",
+        "bestPage": null,
+        "pagesWithPhrase": 0
+      },
+      {
+        "keyword": "adhd task app",
+        "verdict": "no-page",
+        "bestPage": null,
+        "pagesWithPhrase": 0
+      },
+      {
+        "keyword": "task manager",
+        "verdict": "well-covered",
+        "bestPage": {
+          "url": "https://considertaskdone.com/blog/outils-google/",
+          "title": "You Already Have a Task Manager: Google — ConsiderTaskDone",
+          "inTitle": true,
+          "inH1": true,
+          "occurrences": 4
+        },
+        "pagesWithPhrase": 3
+      },
+      {
+        "keyword": "mental load",
+        "verdict": "well-covered",
+        "bestPage": {
+          "url": "https://considertaskdone.com/blog/charge-mentale/",
+          "title": "Sharing the Mental Load: End the Nagging — ConsiderTaskDone",
+          "inTitle": true,
+          "inH1": true,
+          "occurrences": 4
+        },
+        "pagesWithPhrase": 2
+      },
+      {
+        "keyword": "sharing the mental load",
+        "verdict": "well-covered",
+        "bestPage": {
+          "url": "https://considertaskdone.com/blog/charge-mentale/",
+          "title": "Sharing the Mental Load: End the Nagging — ConsiderTaskDone",
+          "inTitle": true,
+          "inH1": true,
+          "occurrences": 4
+        },
+        "pagesWithPhrase": 1
+      },
+      {
+        "keyword": "family task manager",
+        "verdict": "well-covered",
+        "bestPage": {
+          "url": "https://considertaskdone.com/familles/",
+          "title": "Family Task Manager Everyone Can See — ConsiderTaskDone",
+          "inTitle": true,
+          "inH1": true,
+          "occurrences": 4
+        },
+        "pagesWithPhrase": 1
+      },
+      {
+        "keyword": "alternatives to cozi",
+        "verdict": "well-covered",
+        "bestPage": {
+          "url": "https://considertaskdone.com/alternatives/",
+          "title": "No-subscription alternatives to Cozi — ConsiderTaskDone",
+          "inTitle": true,
+          "inH1": false,
+          "occurrences": 2
+        },
+        "pagesWithPhrase": 1
+      }
+    ]
+  },
+  "actions": [
+    {
+      "type": "coverage",
+      "priority": "high",
+      "keyword": "task manager app",
+      "text": "Give 'task manager app' a home: no page on the site contains the exact phrase. Create a page (or a dedicated section) whose title and H1 carry the phrase."
+    },
+    {
+      "type": "coverage",
+      "priority": "high",
+      "keyword": "shared task list app",
+      "text": "Give 'shared task list app' a home: no page on the site contains the exact phrase. Create a page (or a dedicated section) whose title and H1 carry the phrase."
+    },
+    {
+      "type": "coverage",
+      "priority": "high",
+      "keyword": "adhd task app",
+      "text": "Give 'adhd task app' a home: no page on the site contains the exact phrase. Create a page (or a dedicated section) whose title and H1 carry the phrase."
+    },
+    {
+      "type": "opportunity",
+      "priority": "medium",
+      "keyword": "free checklist tool",
+      "text": "Striking distance: 'free checklist tool' sits at position 10.3 with 1500 impressions — improving its page could push it onto page one."
+    }
+  ],
+  "notes": {
+    "demandProxy": "Enriched suggestion frequencies are a demand proxy, never a search volume.",
+    "proposalsOnly": "Action proposals only — this report changes nothing itself; tracked_keywords.json is never modified by the tool."
+  }
+}
