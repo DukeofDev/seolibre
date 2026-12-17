@@ -14,6 +14,7 @@ Most SEO tools resell the same third-party keyword data and charge you monthly f
 - **Top pages** and **top queries** for your site, straight from Search Console.
 - **History that accumulates**: because your data is stored long-term (not just displayed once), you can compare months, spot what is rising or falling, and see real trends.
 - **Keyword signals** from free sources (Google Trends interest, Google/Etsy autocomplete suggestions) for a small list of keywords you choose to track.
+- **Weekly reports**: every Sunday, a dated analysis of your accumulated data — 7-day trend, keyword coverage, top opportunities, audit changes and action proposals (see below).
 
 ## What SEOLibre does *not* do
 
@@ -95,6 +96,16 @@ Security checklist, worth re-reading once a year: the JSON key and the token liv
 
 Open `dashboard/config.js` in your fork and set `dataSourceBaseUrl` to the raw-content base URL of your private data repository (or serve the dashboard from wherever you host the JSON). Open the dashboard — it reads only your stored JSON and renders your overview, top pages, top queries and trends. No server, no database, no subscription.
 
+## Weekly reports
+
+Every Sunday at 13:00 UTC, the **Weekly report** workflow (`.github/workflows/weekly-report.yml`) analyzes what the daily collector has accumulated and writes a dated report into your data repository:
+
+- `reports/YYYY-MM-DD.json` — the structured report, `reports/YYYY-MM-DD.md` — the same report as readable Markdown, plus `reports/index.json` and `reports/latest.json`.
+
+Each report contains: the **overview trend** (last 7 days vs the previous 7, with honest "not enough data yet" states while your history is young), **signals highlights** per tracked keyword, your **top opportunities**, **site audit changes** since the previous report, a **keyword coverage** analysis — a fresh crawl of your site checking whether each tracked keyword's exact phrase appears in a page title, an H1, or nowhere at all — and **action proposals** derived from all of the above.
+
+The report **proposes, it never acts**: it does not edit your site and it never modifies `tracked_keywords.json`. The dashboard has a **Reports** section that lists and renders the reports; AI agents can read them through the MCP tools `get_reports` and `get_latest_report`. No extra secrets are needed — the workflow reuses `DATA_REPO` and `DATA_REPO_TOKEN`, and it does not use your service account at all.
+
 ## Troubleshooting
 
 **"Failed to add user: email not found" when adding the service account in Search Console (step 3.6).** Your setup is most likely fine: since April 2026, a Google bug prevents *newly created* service accounts from being added as property users (older accounts are unaffected, and waiting may not fix it). SEOLibre ships a one-time workaround that makes the service account a verified owner through the Site Verification API instead — see [docs/service-account-email-not-found.md](docs/service-account-email-not-found.md) for the full procedure and its security notes.
@@ -136,6 +147,8 @@ Mise en route (détails complets en anglais ci-dessus) :
 7. Pointez le tableau de bord vers votre dépôt de données dans `dashboard/config.js`.
 
 **Dépannage** : si Search Console refuse d'ajouter le compte de service (« adresse e-mail introuvable », bogue Google depuis avril 2026 qui touche les comptes nouvellement créés), un contournement documenté existe — voir [docs/service-account-email-not-found.md](docs/service-account-email-not-found.md) (en anglais).
+
+**Rapports hebdomadaires** : chaque dimanche, un rapport daté (JSON + Markdown) est généré dans votre dépôt de données — tendance 7 jours, couverture des mots-clés suivis (expression exacte en titre, H1 ou nulle part), opportunités, changements d'audit et propositions d'actions (le rapport ne modifie rien lui-même). Détails dans la section « Weekly reports » ci-dessus, en anglais.
 
 **API et agents IA** : les fichiers de données sont l'API (contrat et schémas JSON dans `api/api.md`), et un **serveur MCP** sans dépendances (`mcp/`) permet de brancher un agent IA directement sur vos données — il roule chez vous, votre jeton ne sort pas de votre machine.
 
