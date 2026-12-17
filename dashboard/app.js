@@ -318,6 +318,168 @@
       .catch(function () { section.style.display = "none"; });
   }
 
+  // Weekly reports (piece 11). reports/index.json is optional: when it
+  // is missing the whole section hides, like the audit section. In demo
+  // mode the sample report is fictional (generated from the demo data)
+  // — say so, like the audit section does for its real crawl.
+  function renderReport(view) {
+    var container = document.getElementById("reports");
+    container.innerHTML = "";
+    var head = document.createElement("p");
+    head.textContent = "Report of " + view.reportDate + (view.property ? " — " + view.property : "");
+    container.appendChild(head);
+    if (source.mode === "demo") {
+      var demoNote = document.createElement("p");
+      demoNote.className = "muted";
+      demoNote.textContent = "Demo note: this sample report is fictional — it was generated from the fictional demo data so the section can be previewed.";
+      container.appendChild(demoNote);
+    }
+    var overview = view.overview || {};
+    var overviewHeading = document.createElement("h3");
+    overviewHeading.textContent = "Overview — last 7 days vs previous 7 days";
+    container.appendChild(overviewHeading);
+    var overviewLine = document.createElement("p");
+    if (!overview.currentPeriod) {
+      overviewLine.textContent = overview.note || "No data yet.";
+      container.appendChild(overviewLine);
+    } else {
+      var t = overview.currentPeriod.totals;
+      overviewLine.textContent =
+        overview.currentPeriod.startDate + " to " + overview.currentPeriod.endDate + ": " +
+        fmtInt(t.clicks) + " clicks, " + fmtInt(t.impressions) + " impressions, CTR " +
+        fmtCtr(t.ctr) + ", avg. position " + fmtPos(t.avgPosition) + ".";
+      container.appendChild(overviewLine);
+      if (overview.changePercent) {
+        var changeLine = document.createElement("p");
+        var fmtChange = function (v) { return v === null || v === undefined ? "n/a" : (v >= 0 ? "+" : "") + v.toFixed(1) + "%"; };
+        changeLine.textContent =
+          "Change vs previous period: clicks " + fmtChange(overview.changePercent.clicks) +
+          ", impressions " + fmtChange(overview.changePercent.impressions) +
+          ", CTR " + fmtChange(overview.changePercent.ctr) +
+          ", position " + fmtChange(overview.changePercent.avgPosition) + ".";
+        container.appendChild(changeLine);
+      }
+      if (overview.note) {
+        var noteLine = document.createElement("p");
+        noteLine.className = "muted";
+        noteLine.textContent = overview.note;
+        container.appendChild(noteLine);
+      }
+    }
+
+    if (view.coverage) {
+      var coverageHeading = document.createElement("h3");
+      coverageHeading.textContent = "Keyword coverage (" + view.coverage.pagesChecked + " pages checked)";
+      container.appendChild(coverageHeading);
+      var table = document.createElement("table");
+      table.innerHTML = "<thead><tr><th>Keyword</th><th>Verdict</th><th>Best page</th><th>Evidence</th></tr></thead>";
+      var tbody = document.createElement("tbody");
+      var labels = { "well-covered": "Well covered", "thin": "Thin", "no-page": "No page" };
+      window.SEOLibreReports.sortCoverage(view.coverage.keywords).forEach(function (entry) {
+        var tr = document.createElement("tr");
+        var best = entry.bestPage;
+        var cells = [
+          entry.keyword,
+          labels[entry.verdict] || entry.verdict,
+          best ? best.url : "—",
+          best
+            ? "title: " + (best.inTitle ? "yes" : "no") + ", H1: " + (best.inH1 ? "yes" : "no") + ", " + best.occurrences + " occurrence(s)"
+            : "exact phrase found nowhere"
+        ];
+        cells.forEach(function (value) {
+          var td = document.createElement("td"); td.textContent = value; tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      container.appendChild(table);
+    }
+
+    if (view.opportunities) {
+      listInto(container, "Striking distance (position 8–20)", view.opportunities.strikingDistance, function (q) {
+        return q.query + " — pos " + q.position + ", " + q.impressions + " impr.";
+      });
+      listInto(container, "Best keywords (scorecard)", (view.opportunities.keywordScorecard || []).slice(0, 5), function (q) {
+        return q.query + " — score " + q.score + " (" + q.verdict + ")";
+      });
+      listInto(container, "Suggested keywords to track", view.opportunities.suggestedKeywords, function (c) {
+        return c.keyword + " — via " + c.source;
+      });
+    }
+
+    if (view.audit) {
+      var auditHeading = document.createElement("h3");
+      auditHeading.textContent = "Site audit changes";
+      container.appendChild(auditHeading);
+      var auditLine = document.createElement("p");
+      if (!view.audit.changes) {
+        auditLine.textContent = "First report — no previous audit to compare against. Current audit: " +
+          view.audit.warnings + " warning(s), " + view.audit.infos + " info(s).";
+      } else {
+        auditLine.textContent = "New since the previous report: " + view.audit.changes.new.length +
+          ". Resolved: " + view.audit.changes.resolved.length + ".";
+      }
+      container.appendChild(auditLine);
+      if (view.audit.changes) {
+        listInto(container, "New issues", view.audit.changes.new, function (issue) {
+          return issue.page + " — " + issue.message;
+        });
+        listInto(container, "Resolved issues", view.audit.changes.resolved, function (issue) {
+          return issue.page + " — " + issue.message;
+        });
+      }
+    }
+
+    var actionsHeading = document.createElement("h3");
+    actionsHeading.textContent = "Action proposals";
+    container.appendChild(actionsHeading);
+    if (!view.actions.length) {
+      var none = document.createElement("p");
+      none.textContent = "No action proposed this week.";
+      container.appendChild(none);
+    } else {
+      var ol = document.createElement("ol");
+      view.actions.forEach(function (action) {
+        var li = document.createElement("li");
+        li.textContent = "[" + action.priority + "] " + action.text;
+        ol.appendChild(li);
+      });
+      container.appendChild(ol);
+    }
+  }
+
+  function loadReports() {
+    var section = document.getElementById("reports-section");
+    var picker = document.getElementById("report-picker");
+    var R = window.SEOLibreReports;
+    fetchData("reports/index.json")
+      .then(function (doc) { return R.summarizeReportIndex(doc); }, function () { return null; })
+      .then(function (index) {
+        if (!index || !index.dates.length) { section.style.display = "none"; return; }
+        picker.innerHTML = "";
+        index.dates.forEach(function (reportDate) {
+          var option = document.createElement("option");
+          option.value = reportDate;
+          option.textContent = reportDate;
+          picker.appendChild(option);
+        });
+        function showSelected() {
+          fetchData("reports/" + picker.value + ".json")
+            .then(function (doc) { return R.summarizeReport(doc); }, function () { return null; })
+            .then(function (view) {
+              if (!view) {
+                document.getElementById("reports").innerHTML = '<p class="muted">This report could not be loaded.</p>';
+                return;
+              }
+              renderReport(view);
+            });
+        }
+        picker.addEventListener("change", showSelected);
+        showSelected();
+      })
+      .catch(function () { section.style.display = "none"; });
+  }
+
   // "Connect your data" panel: save/clear the private-repo connection.
   // The token input is never pre-filled with the stored value.
   function initConnectPanel() {
@@ -384,4 +546,5 @@
   loadSignals();
   loadOpportunities();
   loadAudit();
+  loadReports();
 })();
