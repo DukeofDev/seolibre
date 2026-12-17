@@ -271,6 +271,24 @@ def extract_page(html_text, page_url):
     }
 
 
+def extract_page_text(html_text):
+    """Pure: HTML string -> {"title", "h1", "text"} for phrase checks.
+
+    Same parser as extract_page, but keeps the full visible text
+    (script/style excluded, title included) so callers like the weekly
+    report's coverage analysis (collector/reports.py) can look for an
+    exact phrase in the title, the H1s or the body.
+    """
+    parser = _PageParser()
+    parser.feed(html_text or "")
+    parser.close()
+    return {
+        "title": " ".join("".join(parser.title_parts).split()),
+        "h1": parser.h1_texts,
+        "text": " ".join(parser.text_parts),
+    }
+
+
 # ------------------------------------------------------------------ checks
 
 def _issue(rule, severity, page, message, suggestion):
