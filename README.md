@@ -95,6 +95,10 @@ Security checklist, worth re-reading once a year: the JSON key and the token liv
 
 Open `dashboard/config.js` in your fork and set `dataSourceBaseUrl` to the raw-content base URL of your private data repository (or serve the dashboard from wherever you host the JSON). Open the dashboard — it reads only your stored JSON and renders your overview, top pages, top queries and trends. No server, no database, no subscription.
 
+## Troubleshooting
+
+**"Failed to add user: email not found" when adding the service account in Search Console (step 3.6).** Your setup is most likely fine: since April 2026, a Google bug prevents *newly created* service accounts from being added as property users (older accounts are unaffected, and waiting may not fix it). SEOLibre ships a one-time workaround that makes the service account a verified owner through the Site Verification API instead — see [docs/service-account-email-not-found.md](docs/service-account-email-not-found.md) for the full procedure and its security notes.
+
 ## API & AI agents
 
 SEOLibre is built to be read by machines as well as people — the data files **are** the API, with a published contract and JSON Schemas: see **[api/api.md](api/api.md)** for the file layout, the guarantees, and the limits of each number.
@@ -130,6 +134,8 @@ Mise en route (détails complets en anglais ci-dessus) :
 5. Lancez le workflow **Collect Search Console data** une première fois ; il roulera ensuite chaque jour.
 6. **Vérifiez** : le run est vert dans Actions, et votre dépôt privé contient `history/daily.json`, un snapshot daté, `meta.json` et `signals.json` (données Search Console toujours en retard de 2-3 jours, c'est normal).
 7. Pointez le tableau de bord vers votre dépôt de données dans `dashboard/config.js`.
+
+**Dépannage** : si Search Console refuse d'ajouter le compte de service (« adresse e-mail introuvable », bogue Google depuis avril 2026 qui touche les comptes nouvellement créés), un contournement documenté existe — voir [docs/service-account-email-not-found.md](docs/service-account-email-not-found.md) (en anglais).
 
 **API et agents IA** : les fichiers de données sont l'API (contrat et schémas JSON dans `api/api.md`), et un **serveur MCP** sans dépendances (`mcp/`) permet de brancher un agent IA directement sur vos données — il roule chez vous, votre jeton ne sort pas de votre machine.
 
