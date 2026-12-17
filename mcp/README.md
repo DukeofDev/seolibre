@@ -16,6 +16,8 @@ Connect any MCP-compatible AI agent (Claude, and other MCP clients) to your SEOL
 | `get_keyword_analysis` | Best-keywords scorecard (transparent 0-100 score) |
 | `get_audit` | Site audit from the public crawl: issues with suggested fixes (piece 9) |
 | `get_keyword_bootstrap` | Proposed starter keywords to track, ranked with reasons — proposal only (piece 9) |
+| `get_reports` | Weekly report dates available in the data source, newest first (piece 11) |
+| `get_latest_report` | The newest weekly report: trend, keyword coverage verdicts, opportunities, audit changes, action proposals (piece 11) |
 
 ## Setup
 
