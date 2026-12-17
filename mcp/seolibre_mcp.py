@@ -13,7 +13,8 @@ Data source, first match wins:
 
 Tools: get_overview, get_top_pages, get_top_queries, compare_periods,
 get_signals, get_enriched_suggestions, get_opportunities,
-get_keyword_analysis, get_audit, get_keyword_bootstrap.
+get_keyword_analysis, get_audit, get_keyword_bootstrap, get_reports,
+get_latest_report.
 """
 
 from __future__ import annotations
@@ -223,6 +224,37 @@ def tool_get_keyword_bootstrap(arguments):
     }
 
 
+def _read_optional(relative_path):
+    """read_data that returns None instead of raising — for files that
+    legitimately do not exist yet (e.g. reports before the first
+    Sunday generation)."""
+    try:
+        return read_data(relative_path)
+    except Exception:  # noqa: BLE001 - missing file is a normal state
+        return None
+
+
+def tool_get_reports(arguments):
+    index = _read_optional("reports/index.json")
+    if not index:
+        return {
+            "reports": [],
+            "note": "No weekly reports yet — the generator runs on Sundays (piece 11); reports/index.json is not in this data source.",
+        }
+    dates = index.get("reports", [])
+    return {"reports": dates, "latest": dates[0] if dates else None}
+
+
+def tool_get_latest_report(arguments):
+    report = _read_optional("reports/latest.json")
+    if not report:
+        return {
+            "available": False,
+            "note": "No weekly report yet — the generator runs on Sundays (piece 11); reports/latest.json is not in this data source.",
+        }
+    return {"available": True, "report": report}
+
+
 TOOLS = {
     "get_overview": {
         "description": "Totals and daily rows for the last N days of Search Console history.",
@@ -283,6 +315,16 @@ TOOLS = {
         "description": "Proposed starter keywords to track, ranked by a transparent score (demand proxy + intent + page fit), with the reason for each. Proposal only.",
         "schema": {"type": "object", "properties": {}},
         "handler": tool_get_keyword_bootstrap,
+    },
+    "get_reports": {
+        "description": "List the weekly reports (piece 11) available in the data source, newest first. Empty list when none has been generated yet.",
+        "schema": {"type": "object", "properties": {}},
+        "handler": tool_get_reports,
+    },
+    "get_latest_report": {
+        "description": "The newest weekly report (piece 11): 7-day overview trend, keyword coverage verdicts, top opportunities, audit changes and action proposals. Answers available=false when no report exists yet.",
+        "schema": {"type": "object", "properties": {}},
+        "handler": tool_get_latest_report,
     },
     "get_enriched_suggestions": {
         "description": "Enriched suggestions ranked by appearance frequency (demand proxy). Optionally filter to one keyword.",
