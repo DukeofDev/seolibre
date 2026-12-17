@@ -1,0 +1,48 @@
+# One-time workaround for a Google bug (since April 2026): Search Console
+# refuses to add NEWLY created service accounts as property users
+# ("Failed to add user: email not found"). This workflow makes the
+# collector's service account a verified owner of the property through
+# the Google Site Verification API instead — see
+# docs/service-account-email-not-found.md for the full procedure.
+#
+# How to use: run it once with mode "token", add the DNS TXT record it
+# prints at your DNS provider, wait a few minutes, then run it again
+# with mode "apply". It is safe to re-run, and once the Collect workflow
+# works you can delete this file — nothing in the nightly collection
+# depends on it.
+name: Verify ownership (service account workaround)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "token = print the DNS record to add; apply = verify ownership and register the property"
+        required: true
+        type: choice
+        options:
+          - token
+          - apply
+
+permissions:
+  contents: read
+
+jobs:
+  verify-ownership:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the ownership workaround (${{ inputs.mode }})
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+          GSC_PROPERTY_URL: ${{ secrets.GSC_PROPERTY_URL }}
+        run: python setup/verify_ownership.py ${{ inputs.mode }}
