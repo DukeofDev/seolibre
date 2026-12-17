@@ -52,6 +52,8 @@ class McpServerTest(unittest.TestCase):
                 "get_keyword_analysis",
                 "get_audit",
                 "get_keyword_bootstrap",
+                "get_reports",
+                "get_latest_report",
             },
         )
 
@@ -102,6 +104,21 @@ class McpServerTest(unittest.TestCase):
         top = bootstrap["proposals"][0]
         for field in ("keyword", "score", "demandProxy", "intent", "matchingPage", "reason"):
             self.assertIn(field, top)
+
+        # Piece 11: the demo data ships one fictional sample report.
+        reports = call(8, "get_reports")
+        self.assertEqual(reports["reports"], ["2026-11-29"])
+        self.assertEqual(reports["latest"], "2026-11-29")
+
+        latest = call(9, "get_latest_report")
+        self.assertTrue(latest["available"])
+        self.assertEqual(latest["report"]["reportDate"], "2026-11-29")
+        verdicts = {
+            entry["keyword"]: entry["verdict"]
+            for entry in latest["report"]["coverage"]["keywords"]
+        }
+        self.assertEqual(verdicts["task manager"], "well-covered")
+        self.assertEqual(verdicts["adhd task app"], "no-page")
 
     def test_unknown_tool_is_an_error(self):
         response = rpc(
