@@ -65,6 +65,15 @@
     <div id="bootstrap"></div>
   </section>
 
+  <section aria-label="Weekly reports" id="reports-section">
+    <h2>Weekly reports</h2>
+    <p class="muted">Every Sunday the generator writes a dated analysis report into the data repo: 7-day trend, keyword coverage (is each tracked phrase in a title, an H1, or nowhere?), top opportunities, audit changes and action proposals. Proposals only — the report changes nothing itself.</p>
+    <label>Report
+      <select id="report-picker"></select>
+    </label>
+    <div id="reports"><p class="muted">Loading reports…</p></div>
+  </section>
+
   <section aria-label="Connect your data" class="connect">
     <h2>Connect your data</h2>
     <p class="muted">By default this dashboard shows fictional demo data. To see your own, create a GitHub fine-grained personal access token (GitHub → Settings → Developer settings → Fine-grained tokens) limited to your private data repo only, with the <strong>Contents: Read-only</strong> permission, and paste it here. The token is stored only in this browser (localStorage), is sent only to GitHub as an authorization header, and never leaves your machine otherwise.</p>
@@ -94,6 +103,7 @@
 <script src="metrics.js"></script>
 <script src="signals.js"></script>
 <script src="audit.js"></script>
+<script src="reports.js"></script>
 <script src="csv.js"></script>
 <script src="app.js"></script>
 </body>
